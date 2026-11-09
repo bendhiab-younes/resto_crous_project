@@ -39,15 +39,15 @@ temps disponible, et S-03 dépend de S-02.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | T-05 | Diagramme de cas d'usage | Doc | — | Adam Youssef--Muzzi | 0.5 | | à faire |
 | T-06 | Diagramme de classes | Doc | — | Adam Youssef--Muzzi | 1 | | à faire |
-| T-07 | Modèle User + hash du mot de passe | Dev | S-01 | Younes Ben Dhiab | 1 | | à faire |
-| T-08 | Endpoints login/logout | Dev | S-01 | Younes Ben Dhiab | 1 | | à faire |
-| T-09 | Page de connexion | Dev | S-01 | Adam Youssef--Muzzi | 0.5 | | à faire |
-| T-10 | Modèle Ingrédient + migration | Dev | S-02 | Younes Ben Dhiab | 0.5 | | à faire |
-| T-11 | CRUD API ingrédients | Dev | S-02 | Younes Ben Dhiab | 1 | | à faire |
-| T-12 | Écrans liste et formulaire d'ingrédients | Dev | S-02 | Adam Youssef--Muzzi | 1.5 | | à faire |
+| T-07 | Modèle User + hash du mot de passe | Dev | S-01 | Younes Ben Dhiab | 1 | | fait |
+| T-08 | Endpoints login/logout | Dev | S-01 | Younes Ben Dhiab | 1 | | fait |
+| T-09 | Page de connexion | Dev | S-01 | Adam Youssef--Muzzi | 0.5 | | fait |
+| T-10 | Modèle Ingrédient + migration | Dev | S-02 | Younes Ben Dhiab | 0.5 | | fait |
+| T-11 | CRUD API ingrédients | Dev | S-02 | Younes Ben Dhiab | 1 | | fait |
+| T-12 | Écrans liste et formulaire d'ingrédients | Dev | S-02 | Adam Youssef--Muzzi | 1.5 | | fait |
 | T-17 | Revue de sprint, CR PO et rétrospective | Process | — | Younes Ben Dhiab | 0.5 | | à faire |
 | T-22 | Squelette du projet | Setup | — | Younes Ben Dhiab | 1 | | fait |
-| T-23 | Calculs de recette (coût, nutrition, allergènes) | Dev | S-04 | Youssef Essid | à estimer | | à faire |
+| T-23 | Calculs de recette (coût, nutrition, allergènes) | Dev | S-04 | Youssef Essid | à estimer | | fait |
 | T-24 | Export PDF de la recette | Dev | S-17 | Aziz Mdallel | à estimer | | à faire |
 
 **Total estimé : 8.5 h, plus T-23 et T-24 à estimer — Total réel : <Y> h**
@@ -74,7 +74,7 @@ S-03 du sprint : T-13 à T-16 passent au sprint 2. T-16 couvrant les tests de S-
 
 - Scénario prévu le 09/11 : se connecter → créer 3 ingrédients → les modifier → les relire.
 - Ce que le PO a validé : …
-- Ce que le PO a demandé de changer : … *(détail dans `docs/reunions/CR-S1-….md`)*
+- Ce que le PO a demandé de changer : … *(détail dans `docs/reunions/CR-S1-revue.md`)*
 
 ## 5. Tests
 
@@ -82,9 +82,9 @@ Résultats détaillés : `docs/tests/sprint-1.md`.
 
 | Indicateur | Valeur |
 | --- | --- |
-| Tests écrits dans le sprint | |
-| Tests passants / total | |
-| Bugs trouvés / corrigés | |
+| Tests écrits dans le sprint | 39 (S-01 : 14, S-02 : 19, T-22 : 6) |
+| Tests passants / total | 39 / 39 |
+| Bugs trouvés / corrigés | 2 / 2 |
 
 ## 6. Bilan chiffré
 
