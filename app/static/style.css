@@ -383,3 +383,52 @@ td form {
 .fiche-procedure {
   white-space: pre-line;
 }
+
+/* Validations */
+.liste-manquants {
+  margin: 0.25rem 0 0;
+  padding-left: 1.25rem;
+  color: var(--rouge-fonce);
+  font-weight: 700;
+}
+
+.decisions {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.decision {
+  padding: 1.5rem;
+  border-radius: var(--rayon);
+  background: var(--blanc);
+}
+
+.decision h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+}
+
+.decision form {
+  margin: 0;
+}
+
+.decision textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.decision-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .decisions {
+    grid-template-columns: 1fr 1fr;
+  }
+}

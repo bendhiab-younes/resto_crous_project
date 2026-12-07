@@ -5,8 +5,17 @@
 {% block titre %}Valider {{ recette.titre }}{% endblock %}
 
 {% block contenu %}
+{% set libelles_types = {
+  "PROTEINE": "Protéine",
+  "FECULENT": "Féculent",
+  "LEGUME": "Légume",
+  "VEGETARIEN": "Végétarien",
+} %}
 <h1>{{ recette.titre }}</h1>
-<p>{{ recette.type.value }}{% if recette.vegetarien %} · Végétarien{% endif %}</p>
+<p>
+  {{ libelles_types.get(recette.type.value, recette.type.value) }}
+  {% if recette.vegetarien and recette.type.value != "VEGETARIEN" %}· Végétarien{% endif %}
+</p>
 {% if erreurs.validation %}<p class="erreur" role="alert">{{ erreurs.validation }}</p>{% endif %}
 
 <div class="fiche">
@@ -18,7 +27,10 @@
   <section>
     <h2>Ingrédients manquants</h2>
     {% if manquants %}
-    <p class="erreur">{{ manquants | join(", ") }}</p>
+    <p class="erreur">Le stock est insuffisant pour :</p>
+    <ul class="liste-manquants">
+      {% for nom in manquants %}<li>{{ nom }}</li>{% endfor %}
+    </ul>
     {% else %}
     <p>Aucun : le stock est suffisant.</p>
     {% endif %}
@@ -32,23 +44,42 @@
   <section>
     <h2>Nutrition pour 100 g</h2>
     <table>
-      <tr><th>Calories</th><th>Protéines</th><th>Glucides</th><th>Lipides</th></tr>
-      <tr>
-        <td>{{ decimal(nutrition.calories, "%.1f") }}</td>
-        <td>{{ decimal(nutrition.proteines, "%.1f") }}</td>
-        <td>{{ decimal(nutrition.glucides, "%.1f") }}</td>
-        <td>{{ decimal(nutrition.lipides, "%.1f") }}</td>
-      </tr>
+      <thead>
+        <tr>
+          <th scope="col">Calories</th>
+          <th scope="col">Protéines</th>
+          <th scope="col">Glucides</th>
+          <th scope="col">Lipides</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ decimal(nutrition.calories, "%.1f") }}</td>
+          <td>{{ decimal(nutrition.proteines, "%.1f") }}</td>
+          <td>{{ decimal(nutrition.glucides, "%.1f") }}</td>
+          <td>{{ decimal(nutrition.lipides, "%.1f") }}</td>
+        </tr>
+      </tbody>
     </table>
   </section>
 
   <section>
     <h2>Ingrédients</h2>
     <table>
-      <tr><th>Ingrédient</th><th>Quantité</th></tr>
-      {% for ligne in recette.lignes %}
-      <tr><td>{{ ligne.ingredient.nom }}</td><td>{{ "%g" | format(ligne.quantite) | replace(".", ",") }} g</td></tr>
-      {% endfor %}
+      <thead>
+        <tr>
+          <th scope="col">Ingrédient</th>
+          <th scope="col">Quantité</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ligne in recette.lignes %}
+        <tr>
+          <td>{{ ligne.ingredient.nom }}</td>
+          <td>{{ "%g" | format(ligne.quantite) | replace(".", ",") }} g</td>
+        </tr>
+        {% endfor %}
+      </tbody>
     </table>
   </section>
 
@@ -58,19 +89,30 @@
   </section>
 </div>
 
-{% if not manquants %}
-<form method="post" action="/validations/{{ recette.id }}/valider">
-  <button type="submit">Valider la recette</button>
-</form>
-{% endif %}
+<div class="decisions">
+  {% if not manquants %}
+  <section class="decision">
+    <h2>Valider la recette</h2>
+    <p>Le stock est suffisant : la recette peut être proposée au menu.</p>
+    <form method="post" action="/validations/{{ recette.id }}/valider">
+      <button type="submit" class="bouton">Valider la recette</button>
+    </form>
+  </section>
+  {% endif %}
 
-<form method="post" action="/validations/{{ recette.id }}/refuser">
-  <p>
-    <label for="motif">Motif du refus
-      <textarea id="motif" name="motif">{{ saisie.motif }}</textarea>
-    </label>
-    {% if erreurs.motif %}<strong>{{ erreurs.motif }}</strong>{% endif %}
-  </p>
-  <button type="submit">Refuser la recette</button>
-</form>
+  <section class="decision">
+    <h2>Refuser la recette</h2>
+    <form method="post" action="/validations/{{ recette.id }}/refuser">
+      <p>
+        <label for="motif">Motif du refus
+          <textarea id="motif" name="motif" required{% if erreurs.motif %} aria-invalid="true" aria-describedby="erreur-motif"{% endif %}>{{ saisie.motif }}</textarea>
+        </label>
+        {% if erreurs.motif %}<strong id="erreur-motif">{{ erreurs.motif }}</strong>{% endif %}
+      </p>
+      <div class="decision-actions">
+        <button type="submit" class="bouton bouton-secondaire">Refuser la recette</button>
+      </div>
+    </form>
+  </section>
+</div>
 {% endblock %}
