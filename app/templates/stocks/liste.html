@@ -1,21 +1,46 @@
 {% extends "base.html" %}
 
+{% macro nombre(valeur) %}{{ "%g" | format(valeur) | replace(".", ",") }}{% endmacro %}
+
+{% block titre %}Stock des ingrédients{% endblock %}
+
 {% block contenu %}
-<h1>Stocks</h1>
-<ul>
-  {% for ligne in lignes %}
-  <li>
-    {{ ligne.ingredient.nom }} —
-    {% if ligne.stock %}
-      {{ ligne.stock.quantite_disponible }} g disponibles,
-      seuil {{ ligne.stock.seuil_alerte }} g
-    {% else %}
-      non saisi
-    {% endif %}
-    <a href="/stocks/{{ ligne.ingredient.id }}">Saisir</a>
-  </li>
-  {% else %}
-  <li>Aucun ingrédient.</li>
-  {% endfor %}
-</ul>
+<h1>Stock des ingrédients</h1>
+{% if lignes %}
+<table class="tableau-stocks">
+  <thead>
+    <tr>
+      <th scope="col">Ingrédient</th>
+      <th scope="col" class="nombre">Quantité disponible (g)</th>
+      <th scope="col" class="nombre">Seuil d'alerte (g)</th>
+      <th scope="col">État</th>
+      <th scope="col">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for ligne in lignes %}
+    <tr>
+      <td><a href="/stocks/{{ ligne.ingredient.id }}">{{ ligne.ingredient.nom }}</a></td>
+      {% if ligne.stock is not none %}
+      <td class="nombre">{{ nombre(ligne.stock.quantite_disponible) }} g</td>
+      <td class="nombre">{{ nombre(ligne.stock.seuil_alerte) }} g</td>
+      <td>
+        {% if ligne.stock.quantite_disponible <= ligne.stock.seuil_alerte %}
+        <span class="stock-alerte">Sous le seuil</span>
+        {% else %}
+        Suffisant
+        {% endif %}
+      </td>
+      <td><a href="/stocks/{{ ligne.ingredient.id }}">Modifier</a></td>
+      {% else %}
+      <td colspan="3" class="stock-non-saisi">Stock non saisi</td>
+      <td><a href="/stocks/{{ ligne.ingredient.id }}">Saisir</a></td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="message-vide">Aucun ingrédient enregistré pour le moment.</p>
+{% endif %}
 {% endblock %}

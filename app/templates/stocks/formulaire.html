@@ -1,19 +1,27 @@
 {% extends "base.html" %}
 
+{% block titre %}Stock de {{ ingredient.nom }}{% endblock %}
+
 {% block contenu %}
 <h1>Stock de {{ ingredient.nom }}</h1>
-{% for champ, message in erreurs.items() %}
-<p class="erreur">{{ message }}</p>
-{% endfor %}
-<form method="post">
-  <label>
-    Quantité disponible (g)
-    <input name="quantite_disponible" value="{{ saisie.quantite_disponible }}">
-  </label>
-  <label>
-    Seuil d'alerte (g)
-    <input name="seuil_alerte" value="{{ saisie.seuil_alerte }}">
-  </label>
-  <button type="submit">Enregistrer</button>
+<p><a href="/stocks">Retour au stock</a></p>
+
+<form method="post" action="/stocks/{{ ingredient.id }}">
+  <p>
+    <label for="quantite_disponible">Quantité disponible (en grammes)
+      <input id="quantite_disponible" name="quantite_disponible" value="{{ saisie.quantite_disponible }}" inputmode="decimal" autocomplete="off" required{% if erreurs.quantite_disponible %} aria-invalid="true" aria-describedby="erreur-quantite_disponible"{% endif %}>
+    </label>
+    {% if erreurs.quantite_disponible %}<strong id="erreur-quantite_disponible">{{ erreurs.quantite_disponible }}</strong>{% endif %}
+  </p>
+  <p>
+    <label for="seuil_alerte">Seuil d'alerte (en grammes)
+      <input id="seuil_alerte" name="seuil_alerte" value="{{ saisie.seuil_alerte }}" inputmode="decimal" autocomplete="off" required{% if erreurs.seuil_alerte %} aria-invalid="true" aria-describedby="erreur-seuil_alerte"{% endif %}>
+    </label>
+    {% if erreurs.seuil_alerte %}<strong id="erreur-seuil_alerte">{{ erreurs.seuil_alerte }}</strong>{% endif %}
+  </p>
+  <div class="actions-formulaire">
+    <button type="submit" class="bouton">Enregistrer</button>
+    <a href="/stocks">Annuler</a>
+  </div>
 </form>
 {% endblock %}

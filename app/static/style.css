@@ -302,6 +302,23 @@ td form {
   text-align: center;
 }
 
+/* Stocks */
+.tableau-stocks .nombre {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stock-non-saisi {
+  color: var(--gris);
+  font-style: italic;
+}
+
+.stock-alerte {
+  color: var(--rouge-fonce);
+  font-weight: 700;
+}
+
 /* Recettes */
 .lignes {
   display: grid;
