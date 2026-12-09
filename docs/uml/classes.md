@@ -100,7 +100,6 @@ classDiagram
 
     class LigneMenu {
         +TypePlat emplacement
-        +int portions
     }
 
     class Stock {
