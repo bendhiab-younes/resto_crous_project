@@ -123,23 +123,38 @@ remplacement de Notion par GitHub Projects et le retard de mise à disposition d
 Le sprint 1 a été recentré sur S-01 et S-02, pour un engagement de 10 points. S-03 a été déplacée
 au sprint 2 car elle dépend de S-02 et que la charge initiale dépassait la capacité prévue.
 
-Le squelette T-22, l'authentification, les modèles d'utilisateur et d'ingrédient, le CRUD
-d'ingrédients, les écrans de connexion et d'ingrédients ainsi que les calculs de recette sont
-présents dans l'historique du dépôt. Le statut exact des stories et la validation du PO doivent
-être reportés après la démo :
+Pour travailler en parallèle sans attendre le code des autres, chaque tâche a reçu un contrat écrit
+dans son issue (champs, routes, variables de template, signatures), ce qui a permis à chacun de
+développer sur sa propre branche.
 
 | Élément | Résultat |
 | --- | --- |
-| Stories terminées au sens de la Definition of Done | *à renseigner* |
-| Vélocité | *à renseigner* |
-| Tests exécutés et passants | *à renseigner* |
-| Retours du PO | *à renseigner dans le CR* |
+| Stories terminées au sens de la Definition of Done | 2 sur 2 (S-01, S-02) |
+| Vélocité | 10 points |
+| Tests exécutés et passants | 39 sur 39 pour le périmètre du sprint ([`docs/tests/sprint-1.md`](../tests/sprint-1.md)) |
+| Retours du PO | validées le 09/11/2026, sans changement demandé ([`CR-S2-revue.md`](../reunions/CR-S2-revue.md)) |
 
-### Sprints 2 à 4
+### Sprint 2 — Recettes, rôles, stock et validation
 
-Les pages de ces sprints et leurs résultats sont à créer ou à compléter pendant les séances. Elles
-devront préciser les stories réellement engagées, les tâches, la démo, les tests, les écarts et la
-rétrospective.
+Prévu à 13 points (S-03, S-04, S-07), l'engagement a été porté à 24 points le 09/11 : S-03 était
+déjà livrée, et S-05, S-06 et S-08 ont été avancées. S-17 (PDF d'une recette) et S-18 (coût et
+allergènes pendant la validation) ont été livrées en plus.
+
+| Élément | Résultat |
+| --- | --- |
+| Stories terminées au sens de la Definition of Done | 6 sur 6 (S-03 à S-08) |
+| Vélocité | 24 points |
+| Tests exécutés et passants | 158 sur 158 ([`docs/tests/sprint-2.md`](../tests/sprint-2.md)) |
+| Retours du PO | validées le 09/11/2026, sans changement demandé |
+
+Quatre comportements restent à arbitrer avec le PO (B-01 à B-04 du rapport de tests), ainsi que le
+rôle « administrateur » de S-05.
+
+### Sprint 3 — Menus, notifications et livrables finaux
+
+Dernier sprint de développement, le 10/12/2026 : la séance du 17/12 est réservée à la présentation.
+Engagement : 29 points (S-09 à S-16, S-19, S-20). Résultats : *à renseigner à la fin du sprint*
+([`docs/sprints/sprint-3.md`](../sprints/sprint-3.md)).
 
 ## 7. Suivi quantitatif
 
@@ -150,10 +165,13 @@ des pages de sprint.
 | Sprint | Points planifiés | Points réalisés | Heures planifiées | Heures réelles | Vélocité |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 0 | 0 | *à renseigner* | *à renseigner* | *à renseigner* | *à renseigner* |
-| 1 | 10 | *à renseigner* | *à renseigner* | *à renseigner* | *à renseigner* |
-| 2 | 13 | *à renseigner* | *à renseigner* | *à renseigner* | *à renseigner* |
-| 3 | 16 | *à renseigner* | *à renseigner* | *à renseigner* | *à renseigner* |
-| 4 | 0 | *à renseigner* | *à renseigner* | *à renseigner* | *à renseigner* |
+| 1 | 10 | 10 | 8.5 | *à renseigner* | 10 |
+| 2 | 24 | 24 | *à renseigner* | *à renseigner* | 24 |
+| 3 | 29 | *à renseigner* | *à renseigner* | *à renseigner* | *à renseigner* |
+| 4 | 0 | — | — | — | — |
+
+Le sprint 2 était prévu à 13 points au planning du 06/11 ; l'équipe l'a porté à 24 points au
+planning du 09/11. Le sprint 4 (17/12) est réservé à la présentation finale.
 
 > Le planning initial de l'export [`docs/backlog/sprints.csv`](../backlog/sprints.csv) prévoyait
 > 15, 19, 20 et 14 points pour les sprints 1 à 4, puis un sprint 5. Cet écart avec le planning
@@ -190,13 +208,13 @@ La stratégie prévoit trois niveaux :
 Les tests automatisés sont nommés avec les identifiants `TC-Sxx-yy`. Les résultats détaillés
 doivent être consignés dans un rapport par sprint sous [`docs/tests/`](../tests/).
 
-À la date de rédaction, la consolidation suivante reste à produire :
+Consolidation à la fin du sprint 2 (valeurs finales à mettre à jour à la fin du sprint 3) :
 
 | Indicateur | Valeur |
 | --- | --- |
-| Nombre total de tests | *à renseigner après `pytest -v`* |
-| Tests réussis | *à renseigner* |
-| Tests échoués | *à renseigner* |
+| Nombre total de tests | 158 à la fin du sprint 2 |
+| Tests réussis | 158 |
+| Tests échoués | 0 |
 | Bugs corrigés | *à renseigner* |
 | Couverture mesurée | *à renseigner ou indiquer non mesurée* |
 | Dette de test acceptée | *à renseigner* |
@@ -240,8 +258,9 @@ doivent être consignés dans un rapport par sprint sous [`docs/tests/`](../test
 
 Les perspectives dépendent de la vélocité réellement obtenue et de la validation du PO.
 
-Les fonctionnalités prioritaires encore prévues sont la validation selon le stock, la composition
-des menus, le cycle de deux semaines, le menu du jour, les allergènes et les exports PDF.
+Les fonctionnalités encore prévues au sprint 3 sont la composition des menus, le cycle de deux
+semaines, le menu du jour, le coût, les allergènes et la nutrition d'un menu, son export PDF et les
+notifications. Celles qui ne seraient pas terminées le 10/12 seront listées ici.
 
 Les stories suivantes restent explicitement hors engagement à ce stade :
 
