@@ -10,10 +10,10 @@
 
 | Story | Intitulé | Pts | Responsable | Statut en fin de sprint |
 | --- | --- | --- | --- | --- |
-| S-01 | Authentification de l'utilisateur | 5 | Younes Ben Dhiab | |
-| S-02 | Gestion des ingrédients (allergènes, nutrition, coût) | 5 | Younes Ben Dhiab | |
+| S-01 | Authentification de l'utilisateur | 5 | Younes Ben Dhiab | terminée |
+| S-02 | Gestion des ingrédients (allergènes, nutrition, coût) | 5 | Younes Ben Dhiab | terminée |
 
-**Total engagé : 10 pts — Vélocité : <V> pts**
+**Total engagé : 10 pts — Vélocité : 10 pts**
 
 S-03 (5 pts), prévue au départ, passe au sprint 2 : les séances passées sans livrable ont réduit le
 temps disponible, et S-03 dépend de S-02.
@@ -73,8 +73,8 @@ S-03 du sprint : T-13 à T-16 passent au sprint 2. T-16 couvrant les tests de S-
 ## 4. Démo au PO
 
 - Scénario prévu le 09/11 : se connecter → créer 3 ingrédients → les modifier → les relire.
-- Ce que le PO a validé : …
-- Ce que le PO a demandé de changer : … *(détail dans `docs/reunions/CR-S1-revue.md`)*
+- Ce que le PO a validé : S-01 et S-02, le 09/11/2026.
+- Ce que le PO a demandé de changer : rien *(détail dans `docs/reunions/CR-S2-revue.md`)*.
 
 ## 5. Tests
 
@@ -90,9 +90,9 @@ Résultats détaillés : `docs/tests/sprint-1.md`.
 
 | Indicateur | Planifié | Réalisé |
 | --- | --- | --- |
-| Points | 10 | |
+| Points | 10 | 10 |
 | Heures | 8.5 | |
-| Stories terminées | 2 | |
+| Stories terminées | 2 | 2 |
 
 Explication des écarts : …
 
