@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block titre %}Menus{% endblock %}
+
+{% block contenu %}
+<h1>Menus</h1>
+<p><a class="bouton" href="/menus/nouveau">Nouveau menu</a></p>
+{% if menus %}
+<table>
+  <tr><th>Jour</th><th>Semaine du cycle</th><th>Plats</th></tr>
+  {% for menu in menus %}
+  <tr>
+    <td><a href="/menus/{{ menu.id }}">{{ menu.jour.strftime("%d/%m/%Y") }}</a></td>
+    <td>{{ menu.semaine_cycle }}</td>
+    <td>{{ menu.lignes | map(attribute="recette.titre") | join(", ") }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Aucun menu pour le moment.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block titre %}Menu du {{ menu.jour.strftime("%d/%m/%Y") }}{% endblock %}
+
+{% block contenu %}
+{% set libelles = {
+  "PROTEINE": "Protéine",
+  "FECULENT": "Féculent",
+  "LEGUME": "Légume",
+  "VEGETARIEN": "Plat végétarien",
+} %}
+<h1>Menu du {{ menu.jour.strftime("%d/%m/%Y") }}</h1>
+<p>Semaine {{ menu.semaine_cycle }} du cycle</p>
+<div class="actions-formulaire">
+  <a class="bouton" href="/menus/{{ menu.id }}/modifier">Modifier</a>
+  <form method="post" action="/menus/{{ menu.id }}/supprimer">
+    <button type="submit">Supprimer</button>
+  </form>
+</div>
+
+<div class="fiche">
+  <section>
+    <h2>Plats</h2>
+    <table>
+      <tr><th>Emplacement</th><th>Recette</th></tr>
+      {% for ligne in menu.lignes %}
+      <tr>
+        <td>{{ libelles[ligne.emplacement.value] }}</td>
+        <td><a href="/recettes/{{ ligne.recette.id }}/fiche">{{ ligne.recette.titre }}</a></td>
+      </tr>
+      {% endfor %}
+    </table>
+  </section>
+</div>
+{% endblock %}
