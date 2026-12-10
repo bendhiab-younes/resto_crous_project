@@ -99,6 +99,9 @@ classDiagram
     }
 
     class LigneMenu {
+        +int id
+        +int menuId
+        +int recetteId
         +TypePlat emplacement
     }
 
@@ -111,11 +114,11 @@ classDiagram
 
     class Notification {
         +int id
+        +int utilisateurId
         +string message
         +TypeNotification type
         +datetime creeLe
         +bool lue
-        +marquerLue()
     }
 
     class TypeNotification {
