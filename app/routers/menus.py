@@ -12,6 +12,7 @@ from app.auth import exiger_role
 from app.calculs import allergenes_menu, cout_menu, nutrition_menu
 from app.database import get_db
 from app.models import LigneMenu, Menu, Recette, Role, StatutRecette, TypePlat
+from app.notifications import notifier_manquants
 from app.pdf import pdf_menu
 from app.templating import templates
 
@@ -133,6 +134,8 @@ def enregistrer(
             db.rollback()
             erreurs["jour"] = MESSAGE_JOUR_PRIS
         else:
+            # Prévient les intendants si le stock ne couvre pas le menu (S-14).
+            notifier_manquants(db, cible)
             return RedirectResponse(f"/menus/{cible.id}", status_code=status.HTTP_303_SEE_OTHER)
     return afficher_formulaire(request, db, menu, formulaire.model_dump(), erreurs)
 

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block titre %}Notifications{% endblock %}
+
+{% block contenu %}
+<h1>Notifications</h1>
+{% if notifications %}
+<table class="tableau-notifications">
+  <thead>
+    <tr>
+      <th scope="col">Date</th>
+      <th scope="col">Message</th>
+      <th scope="col">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for notification in notifications %}
+    <tr class="{{ 'notification-lue' if notification.lue else 'notification-non-lue' }}">
+      <td>{{ notification.cree_le.strftime("%d/%m/%Y %H:%M") }}</td>
+      <td>{{ notification.message }}</td>
+      <td>
+        {% if notification.lue %}
+        Lue
+        {% else %}
+        <form method="post" action="/notifications/{{ notification.id }}/lue">
+          <button type="submit">Marquer comme lue</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="message-vide">Aucune notification pour le moment.</p>
+{% endif %}
+{% endblock %}
