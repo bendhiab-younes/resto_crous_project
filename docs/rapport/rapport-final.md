@@ -97,15 +97,41 @@ S-02 ingrédients → S-03 recettes → S-04 calculs → S-08 validation
                                       → S-09/S-11 menus → S-16 PDF
 ```
 
-Les capacités réellement disponibles, les dates définitives et les écarts de planning sont à
-compléter à partir des pages de sprint et du board :
+Le calendrier effectivement suivi compte trois sprints de développement, d'une séance chacun, suivis
+d'une séance de présentation ([`docs/sprints/README.md`](../sprints/README.md)) :
+
+| Sprint | Séance | Objectif | Points engagés |
+| --- | --- | --- | ---: |
+| 0 | 17/09 → 06/11 | Cadrage : dépôt, stack, outils de suivi, règles d'équipe | 0 |
+| 1 | 06/11 | Connexion et ingrédients (S-01, S-02) | 10 |
+| 2 | 09/11 | Recettes, rôles, stock et validation (S-03 à S-08) | 24 |
+| 3 | 10/12 | Menus, notifications et livrables finaux (S-09 à S-16, S-19, S-20) | 29 |
+| 4 | 17/12 | Présentation finale | 0 |
+
+La capacité est calculée par la formule de [`docs/sprints/README.md`](../sprints/README.md) :
+nombre de membres présents × (durée de la séance + heures hors séance).
 
 | Élément | Valeur |
 | --- | --- |
-| Capacité totale réellement disponible | *à renseigner* |
-| Date réelle de fin | *à renseigner* |
-| Vélocité par sprint | *à renseigner* |
-| Écart entre planning prévu et planning réel | *à renseigner* |
+| Capacité totale réellement disponible | Sprint 0 : non renseignée. Sprints 1 à 3 : 4 × 3 h = 12 h par séance, soit 36 h en séance, plus les heures hors séance (*à renseigner*) |
+| Date réelle de fin | Fin du développement prévue le 10/12/2026, présentation le 17/12/2026 ; date réelle *à renseigner* |
+| Vélocité par sprint | Sprint 1 : 10 points. Sprint 2 : 24 points. Sprint 3 : *à renseigner* |
+| Écart entre planning prévu et planning réel | Voir ci-dessous |
+
+Écarts constatés entre le planning et le déroulement :
+
+- **Sprint 1** : le plan d'origine (12,5 h de tâches pour 12 h de capacité) dépassait la capacité.
+  S-03 et les tâches T-13 à T-16 ont été reportées au sprint 2
+  ([`sprint-1.md`](../sprints/sprint-1.md)).
+- **Sprint 2** : prévu à 13 points (S-03, S-04, S-07), l'engagement a été porté à 24 points le
+  09/11 en avançant S-05, S-06 et S-08 ; S-17 et S-18 ont été livrées en plus, sans être engagées
+  ([`sprint-2.md`](../sprints/sprint-2.md)). T-16 a été replanifiée au sprint 3.
+- **Sprint 3** : décision du 09/12 de placer tout le reste du backlog `Must` et `Should` dans un
+  seul sprint, la séance du 17/12 étant réservée à la présentation. En cas de manque de temps, S-20
+  puis S-14 passent dans les perspectives ; S-21 et S-22 (`Could`) restent au backlog
+  ([`sprint-3.md`](../sprints/sprint-3.md)).
+- L'écart en heures entre l'estimé et le réel ne peut pas être calculé : les heures réelles ne sont
+  renseignées dans aucune page de sprint (*à renseigner*).
 
 ## 6. Déroulement des sprints
 
@@ -117,6 +143,13 @@ T-01 à T-04 sont indiquées comme terminées dans [`docs/sprints/sprint-0.md`](
 
 Les difficultés constatées sont le démarrage tardif, l'absence initiale de capacité mesurée, le
 remplacement de Notion par GitHub Projects et le retard de mise à disposition du dépôt au PO.
+
+| Élément | Résultat |
+| --- | --- |
+| Tâches terminées | 4 sur 4 (T-01 à T-04), aucun report |
+| Heures estimées | 5 h |
+| Heures réelles | *à renseigner* |
+| Actions de rétrospective pour le sprint 1 | 5, toutes vérifiées au sprint 1 ([`sprint-1.md`](../sprints/sprint-1.md)) |
 
 ### Sprint 1 — Connexion et ingrédients
 
@@ -131,8 +164,14 @@ développer sur sa propre branche.
 | --- | --- |
 | Stories terminées au sens de la Definition of Done | 2 sur 2 (S-01, S-02) |
 | Vélocité | 10 points |
-| Tests exécutés et passants | 39 sur 39 pour le périmètre du sprint ([`docs/tests/sprint-1.md`](../tests/sprint-1.md)) |
+| Heures estimées / réelles | 8,5 h / *à renseigner* |
+| Tests exécutés et passants | 39 sur 39 pour le périmètre du sprint, plus 35 tests en avance sur S-03 et S-04, soit 74 au total ([`docs/tests/sprint-1.md`](../tests/sprint-1.md)) |
+| Anomalies | 2 trouvées, 2 corrigées dans le sprint (B-01 majeure, B-02 mineure) |
 | Retours du PO | validées le 09/11/2026, sans changement demandé ([`CR-S2-revue.md`](../reunions/CR-S2-revue.md)) |
+
+Le 08/11, la répartition a été modifiée : Younes Ben Dhiab a pris le code du chemin critique, et
+les autres membres des tâches indépendantes en avance de phase (pages, calculs de recette, export
+PDF de la recette).
 
 ### Sprint 2 — Recettes, rôles, stock et validation
 
@@ -144,17 +183,45 @@ allergènes pendant la validation) ont été livrées en plus.
 | --- | --- |
 | Stories terminées au sens de la Definition of Done | 6 sur 6 (S-03 à S-08) |
 | Vélocité | 24 points |
-| Tests exécutés et passants | 158 sur 158 ([`docs/tests/sprint-2.md`](../tests/sprint-2.md)) |
+| Heures estimées / réelles | *à renseigner* / *à renseigner* (T-23 à T-31 créées sans estimation en heures) |
+| Tests exécutés et passants | 158 sur 158 selon la page de sprint ([`sprint-2.md`](../sprints/sprint-2.md)) ; le rapport de tests, complété par T-16, compte 143 cas sur 143 pour le périmètre S-02 à S-08 et 215 tests réussis sur toute la suite relancée le 10/12/2026 ([`docs/tests/sprint-2.md`](../tests/sprint-2.md)) |
+| Anomalies | 4 comportements relevés (B-01 à B-04), 0 corrigé dans le sprint |
 | Retours du PO | validées le 09/11/2026, sans changement demandé |
 
 Quatre comportements restent à arbitrer avec le PO (B-01 à B-04 du rapport de tests), ainsi que le
-rôle « administrateur » de S-05.
+rôle « administrateur » de S-05. La comparaison de S-07 et S-08 à leurs critères (T-16) a été
+replanifiée au sprint 3.
 
 ### Sprint 3 — Menus, notifications et livrables finaux
 
 Dernier sprint de développement, le 10/12/2026 : la séance du 17/12 est réservée à la présentation.
-Engagement : 29 points (S-09 à S-16, S-19, S-20). Résultats : *à renseigner à la fin du sprint*
+L'objectif est que l'intendant compose les menus d'un cycle de deux semaines à partir des recettes
+validées, que les usagers consultent le menu du jour et que tous les livrables soient prêts
 ([`docs/sprints/sprint-3.md`](../sprints/sprint-3.md)).
+
+Engagement : 29 points sur 10 stories, pour une capacité de 12 h en séance plus les heures hors
+séance du 09/12 (*à renseigner*) :
+
+| Responsable | Stories | Points |
+| --- | --- | ---: |
+| Younes Ben Dhiab | S-09, S-10, S-11, S-12 | 13 |
+| Youssef Essid | S-13, S-15, S-19 | 7 |
+| Aziz Mdallel | S-14, S-16, S-20 | 9 |
+
+Décisions de planification du 09/12 :
+
+- le cycle de deux semaines est déduit de la parité de la semaine ISO du jour du menu, sans saisie
+  supplémentaire ;
+- la nutrition d'un menu (S-19) est la moyenne des valeurs pour 100 g de ses cinq recettes ;
+- les questions ouvertes au PO, restées sans réponse le 09/11, conservent le comportement actuel.
+
+| Élément | Résultat |
+| --- | --- |
+| Stories terminées au sens de la Definition of Done | *à renseigner* |
+| Vélocité | *à renseigner* |
+| Heures estimées / réelles | *à renseigner* / *à renseigner* |
+| Tests exécutés et passants | *à renseigner* (rapport `docs/tests/sprint-3.md` à produire par T-18) |
+| Retours du PO | *à renseigner* (démo finale du 17/12) |
 
 ## 7. Suivi quantitatif
 
@@ -164,14 +231,32 @@ des pages de sprint.
 
 | Sprint | Points planifiés | Points réalisés | Heures planifiées | Heures réelles | Vélocité |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 0 | 0 | *à renseigner* | *à renseigner* | *à renseigner* | *à renseigner* |
+| 0 | 0 | 0 | 5 | *à renseigner* | — |
 | 1 | 10 | 10 | 8.5 | *à renseigner* | 10 |
 | 2 | 24 | 24 | *à renseigner* | *à renseigner* | 24 |
 | 3 | 29 | *à renseigner* | *à renseigner* | *à renseigner* | *à renseigner* |
 | 4 | 0 | — | — | — | — |
+| **Total** | **63** | ***à renseigner*** | ***à renseigner*** | ***à renseigner*** | — |
 
 Le sprint 2 était prévu à 13 points au planning du 06/11 ; l'équipe l'a porté à 24 points au
 planning du 09/11. Le sprint 4 (17/12) est réservé à la présentation finale.
+
+Les sprints 1 à 3 engagent 63 points au total. S-17 (3 points) et S-18 (2 points), livrées au
+sprint 2 sans y être engagées, ne figurent dans l'engagement d'aucun sprint ; S-21 et S-22
+(`Could`) restent au backlog.
+
+Autres indicateurs issus des pages de sprint :
+
+| Sprint | Stories engagées | Stories terminées | Tâches reportées |
+| --- | ---: | ---: | --- |
+| 0 | 0 (4 tâches) | 4 tâches sur 4 | aucune |
+| 1 | 2 | 2 | S-03, T-13 à T-16 (sorties au planning) |
+| 2 | 6 | 6 | T-16 |
+| 3 | 10 | *à renseigner* | *à renseigner* |
+
+La capacité de 12 h par séance est connue pour les sprints 1 à 3, mais les heures hors séance et
+les heures réelles ne sont renseignées dans aucune page : le rapport entre charge et capacité ne
+peut pas encore être calculé.
 
 > Le planning initial de l'export [`docs/backlog/sprints.csv`](../backlog/sprints.csv) prévoyait
 > 15, 19, 20 et 14 points pour les sprints 1 à 4, puis un sprint 5. Cet écart avec le planning
@@ -208,16 +293,51 @@ La stratégie prévoit trois niveaux :
 Les tests automatisés sont nommés avec les identifiants `TC-Sxx-yy`. Les résultats détaillés
 doivent être consignés dans un rapport par sprint sous [`docs/tests/`](../tests/).
 
-Consolidation à la fin du sprint 2 (valeurs finales à mettre à jour à la fin du sprint 3) :
+Les règles appliquées viennent de [`docs/tests/README.md`](../tests/README.md) : au moins un cas
+nominal et un cas d'erreur par story livrée, et priorité aux calculs métier, qui portent le risque
+de résultats faux silencieux.
+
+Résultats par rapport de tests :
+
+| Rapport | Périmètre | Cas exécutés | Réussis | Échoués | Anomalies trouvées / corrigées |
+| --- | --- | ---: | ---: | ---: | --- |
+| [Sprint 1](../tests/sprint-1.md) | S-01, S-02, T-22 | 39 (74 avec les tests en avance sur S-03 et S-04) | 39 (74) | 0 | 2 / 2 |
+| [Sprint 2](../tests/sprint-2.md) | S-02 à S-08 (T-16) | 143, dont 37 ajoutés par T-16 | 143 | 0 | 4 / 0 (à arbitrer avec le PO) |
+| Sprint 3 | S-09 à S-16, S-19, S-20 | *à renseigner* | *à renseigner* | *à renseigner* | *à renseigner* |
+
+Consolidation à la date du dernier rapport (valeurs finales à mettre à jour avec le rapport du
+sprint 3, T-18) :
 
 | Indicateur | Valeur |
 | --- | --- |
-| Nombre total de tests | 158 à la fin du sprint 2 |
-| Tests réussis | 158 |
+| Nombre total de tests | 215 sur toute la suite, relancée le 10/12/2026 ([`sprint-2.md`](../tests/sprint-2.md), section 6) |
+| Tests réussis | 215 |
 | Tests échoués | 0 |
-| Bugs corrigés | *à renseigner* |
-| Couverture mesurée | *à renseigner ou indiquer non mesurée* |
-| Dette de test acceptée | *à renseigner* |
+| Bugs corrigés | 2 (B-01 et B-02 du sprint 1) ; les 4 comportements du sprint 2 restent ouverts ; sprint 3 *à renseigner* |
+| Couverture mesurée | non mesurée (aucun outil de mesure installé) |
+| Dette de test acceptée | voir ci-dessous |
+
+Anomalies encore ouvertes, relevées au sprint 2 sans échec de test, faute de critère écrit qui les
+tranche :
+
+| # | Description | Gravité | Statut |
+| --- | --- | --- | --- |
+| B-01 | Une recette `VALIDEE` peut être modifiée et reste `VALIDEE`, sans nouvelle validation | *à renseigner* | ouverte |
+| B-02 | Tout compte connecté, par exemple un intendant, peut créer, modifier et supprimer des recettes et des ingrédients, alors que S-03 parle du chef | *à renseigner* | ouverte |
+| B-03 | Le même ingrédient peut figurer sur plusieurs lignes d'une recette | *à renseigner* | ouverte |
+| B-04 | La fiche d'une recette sans aucune ligne répond 500 (cas obtenu seulement en créant la recette directement en base) | mineure | ouverte |
+
+Dette de test assumée dans les rapports :
+
+| Zone non couverte | Pourquoi |
+| --- | --- |
+| Rendu visuel des pages | Les tests vérifient les réponses et le contenu HTML, pas l'affichage ; couvert par la démo |
+| Taux de couverture du code | Aucun outil de mesure installé |
+| Modification et suppression d'un ingrédient sans session | Critère de S-01, hors du périmètre S-02 à S-06 |
+| Rôle « administrateur » de S-05 | Absent des rôles du projet, à confirmer avec le PO |
+
+Les tests manuels d'acceptation prévus dans les rapports (scénarios de démo au PO) n'ont pas de
+résultat consigné : *à renseigner*.
 
 ## 10. Rétrospective globale
 
