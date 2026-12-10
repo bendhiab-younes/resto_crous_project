@@ -30,10 +30,11 @@ flowchart LR
         UC8["Composer un menu"]
         UC9["Planifier un menu<br/>sur le cycle de 2 semaines"]
         UC10["Consulter le menu du jour"]
-        UC11["Exporter en PDF"]
+        UC11["Exporter un menu en PDF"]
         UC12["Gérer les utilisateurs<br/>et les rôles"]
-        UC13["Consulter<br/>les notifications"]
+        UC13["Consulter et marquer lues<br/>les notifications"]
         UC14["Consulter l'API<br/>des menus"]
+        UC15["Recevoir une notification"]
     end
 
     chef --- UC1
@@ -52,10 +53,14 @@ flowchart LR
     intendant --- UC11
     intendant --- UC13
     intendant --- UC4
+    intendant --- UC15
 
     centrale --- UC1
     centrale --- UC12
     centrale --- UC4
+    centrale --- UC15
+
+    chef --- UC15
 
     usager --- UC10
     usager --- UC4
@@ -67,6 +72,9 @@ flowchart LR
     UC8 -.->|"«include»"| UC4
     UC8 -.->|"«include»"| UC9
     UC6 -.->|"«include»"| UC7
+    UC10 -.->|"«include»"| UC4
+    UC11 -.->|"«include»"| UC8
+    UC13 -.->|"«include»"| UC1
 ```
 
 ## Relations notables
