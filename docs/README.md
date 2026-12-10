@@ -31,6 +31,8 @@ n'est pas ici (ou exporté ici depuis le board GitHub Projects) n'existe pas pou
 | Document | Contenu |
 | --- | --- |
 | [`rapport/plan-du-rapport.md`](rapport/plan-du-rapport.md) | Plan du rapport et correspondance rendu → source |
+| [`rapport/rapport-final.md`](rapport/rapport-final.md) | Rapport final (T-21) |
+| [`rapport/scenario-demo.md`](rapport/scenario-demo.md) | Scénario de la démo finale (T-19) |
 | [`rapport/rapport-final.md`](rapport/rapport-final.md) | Rapport final évolutif et rétrospective globale (T-21) |
 
 ## Correspondance rendus attendus → livrables
@@ -44,7 +46,7 @@ n'est pas ici (ou exporté ici depuis le board GitHub Projects) n'existe pas pou
 | Comptes rendus de réunions | `docs/reunions/` | template + CR de cadrage |
 | Définition des sprints et estimations | `docs/sprints/`, `docs/backlog/` | faits (capacité à renseigner) |
 | Rétrospective du projet | rétros de sprint + `docs/rapport/` | par sprint, consolidée en sprint 5 |
-| Démo | `docs/rapport/` (scénario, T-19) | à écrire en sprint 5 |
+| Démo | `docs/rapport/scenario-demo.md` (T-19) | brouillon, à répéter le 10/12 |
 
 ## Conventions d'écriture
 
