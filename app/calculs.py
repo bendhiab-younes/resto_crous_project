@@ -33,3 +33,19 @@ def ingredients_manquants(lignes, stocks: dict[int, float]) -> list[str]:
         for identifiant, besoin in besoins.items()
         if besoin > stocks.get(identifiant, 0.0)
     )
+
+
+def cout_menu(recettes) -> float:
+    return sum((cout_recette(recette.lignes) for recette in recettes), 0.0)
+
+
+def allergenes_menu(recettes) -> list[str]:
+    return sorted({nom for recette in recettes for nom in allergenes_recette(recette.lignes)})
+
+
+def nutrition_menu(recettes) -> dict[str, float]:
+    """Valeur approximative : moyenne des valeurs pour 100 g de chaque recette."""
+    if not recettes:
+        raise ValueError("Le menu ne contient aucune recette.")
+    valeurs = [nutrition_pour_100g(recette.lignes) for recette in recettes]
+    return {nutriment: sum(v[nutriment] for v in valeurs) / len(valeurs) for nutriment in NUTRIMENTS}

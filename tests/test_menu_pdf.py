@@ -5,7 +5,6 @@ import pytest
 
 from app.models import Allergene, Ingredient, Role
 from app.pdf import pdf_menu
-from app.routers.menus import allergenes_du_menu
 from tests.test_menus import ajouter_recette, creer_menu, intendant, plats  # noqa: F401
 
 
@@ -58,10 +57,18 @@ def test_TC_S16_03_telechargement_du_pdf_d_un_menu(intendant, db, plats):
     assert reponse.content.startswith(b"%PDF")
 
 
-def test_TC_S16_04_allergenes_du_menu(db, plats):
+def test_TC_S16_04_pdf_avec_les_allergenes_du_menu(intendant, db, plats, monkeypatch):
     menu = creer_menu(db, plats)
+    recus = {}
 
-    assert allergenes_du_menu(menu) == ["Gluten"]
+    def faux_pdf(menu, allergenes):
+        recus["allergenes"] = allergenes
+        return b"%PDF-faux"
+
+    monkeypatch.setattr("app.routers.menus.pdf_menu", faux_pdf)
+    intendant.get(f"/menus/{menu.id}/pdf")
+
+    assert recus["allergenes"] == ["Gluten"]
 
 
 def test_TC_S16_05_reserve_a_l_intendant(client_avec_role, db, plats):
