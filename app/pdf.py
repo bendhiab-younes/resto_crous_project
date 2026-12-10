@@ -91,3 +91,74 @@ def pdf_recette(recette, cout: float, allergenes: list[str], nutrition: dict[str
     )
     document.build(elements)
     return sortie.getvalue()
+
+
+# Libellés des emplacements d'un menu, lisibles par les usagers (S-16).
+LIBELLES_EMPLACEMENTS = {
+    "PROTEINE": "Protéine",
+    "FECULENT": "Féculent",
+    "LEGUME": "Légume",
+    "VEGETARIEN": "Plat végétarien",
+}
+
+
+def pdf_menu(menu, allergenes: list[str]) -> bytes:
+    """PDF d'un menu à afficher aux usagers : jour, semaine du cycle, plats et allergènes."""
+    styles = getSampleStyleSheet()
+    titre = ParagraphStyle(
+        "TitreMenu",
+        parent=styles["Title"],
+        alignment=TA_CENTER,
+        spaceAfter=4 * mm,
+    )
+    sous_titre = ParagraphStyle("SousTitreMenu", parent=styles["Normal"], alignment=TA_CENTER)
+    normal = styles["BodyText"]
+    jour = menu.jour.strftime("%d/%m/%Y")
+    elements = [
+        _paragraph(f"Menu du {jour}", titre),
+        _paragraph(f"Semaine {menu.semaine_cycle} du cycle", sous_titre),
+        Spacer(1, 8 * mm),
+    ]
+
+    plats = [["Plat", "Recette"]]
+    plats.extend(
+        [
+            LIBELLES_EMPLACEMENTS.get(_texte_type(ligne.emplacement), _texte_type(ligne.emplacement)),
+            _paragraph(ligne.recette.titre, normal),
+        ]
+        for ligne in menu.lignes
+    )
+    tableau = Table(plats, colWidths=[45 * mm, 100 * mm], repeatRows=1)
+    tableau.setStyle(
+        TableStyle(
+            [
+                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#eeeeee")),
+                ("GRID", (0, 0), (-1, -1), 0.5, colors.grey),
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ]
+        )
+    )
+    elements.extend(
+        [
+            tableau,
+            Spacer(1, 6 * mm),
+            _paragraph("Allergènes", styles["Heading2"]),
+            _paragraph(
+                ", ".join(map(str, allergenes)) if allergenes else "Aucun allergène dans ce menu.",
+                normal,
+            ),
+        ]
+    )
+
+    sortie = BytesIO()
+    document = SimpleDocTemplate(
+        sortie,
+        pagesize=A4,
+        rightMargin=20 * mm,
+        leftMargin=20 * mm,
+        topMargin=18 * mm,
+        bottomMargin=18 * mm,
+        title=f"Menu du {jour}",
+    )
+    document.build(elements)
+    return sortie.getvalue()
