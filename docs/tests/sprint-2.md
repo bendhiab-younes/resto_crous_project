@@ -1,6 +1,6 @@
 # Rapport de tests — Sprint 2 — 09/11/2026
 
-- **Périmètre testé** : stories S-02, S-03, S-04, S-05, S-06 (tâche T-16). S-07 et S-08, mergées pendant cette tâche, seront comparées à leurs critères dans la suite de T-16.
+- **Périmètre testé** : stories S-02, S-03, S-04, S-05, S-06, S-07, S-08 (tâche T-16). S-07 et S-08, mergées pendant la première partie de la tâche, ont été comparées à leurs critères dans la suite de T-16, au sprint 3.
 - **Responsable des tests** : Youssef Essid
 - **Environnement** : Python 3.12.10, SQLite, `pytest 9.2.0`, Windows 11
 - **Commande** : `pytest -v`
@@ -9,15 +9,15 @@
 
 | Indicateur | Valeur |
 | --- | --- |
-| Cas de test exécutés | 100 (S-02 à S-06), dont 22 ajoutés par T-16 |
-| Réussis | 100 |
+| Cas de test exécutés | 143 (S-02 à S-08), dont 37 ajoutés par T-16 |
+| Réussis | 143 |
 | Échoués | 0 |
 | Non exécutés (bloqués) | 0 |
 | Couverture (si mesurée) | non mesurée |
 
 Une fonction de test à plusieurs variantes compte pour une ligne dans le tableau, et pour autant de cas que de variantes dans ce total.
 
-Verdict : *les tests automatisés de S-02 à S-06 sont tous réussis ; la validation du périmètre reste à prononcer après la démo au PO et le traitement des anomalies de la section 3.*
+Verdict : *les tests automatisés de S-02 à S-08 sont tous réussis ; la validation du périmètre reste à prononcer après la démo au PO et le traitement des anomalies de la section 3.*
 
 ## 2. Cas de test
 
@@ -104,10 +104,50 @@ Verdict : *les tests automatisés de S-02 à S-06 sont tous réussis ; la valida
 | TC-S06-08 | S-06 | API | Bouton pour un autre rôle | Masqué | Conforme | ✅ |
 | TC-S06-09 | S-06 | API | Statut sur la fiche | « À valider » | Conforme | ✅ |
 | TC-S06-10 | S-06 | API (cas d'erreur) | Proposition par la gestion centrale *(ajout T-16)* | Refus 403, statut inchangé | Conforme | ✅ |
+| TC-S07-01 | S-07 | API | Saisie d'un stock par l'intendant | Redirection, quantité et seuil enregistrés | Conforme | ✅ |
+| TC-S07-02 | S-07 | API (cas d'erreur) | Quantité négative | Refus 422, message, rien d'enregistré | Conforme | ✅ |
+| TC-S07-03 | S-07 | API (cas d'erreur) | Accès par le chef | Refus 403 sur la liste et le formulaire | Conforme | ✅ |
+| TC-S07-04 | S-07 | API (cas d'erreur) | Valeur non numérique | Refus 422, message, rien d'enregistré | Conforme | ✅ |
+| TC-S07-05 | S-07 | API | Modification d'un stock existant *(ajout T-16)* | Nouvelles valeurs enregistrées, pas de second stock | Conforme | ✅ |
+| TC-S07-06 | S-07 | API | Liste des stocks *(ajout T-16)* | Triée par nom, valeurs en grammes, « Stock non saisi » pour un ingrédient sans stock | Conforme | ✅ |
+| TC-S07-07 | S-07 | API | État selon le seuil d'alerte *(ajout T-16)* | « Sous le seuil » à 300 g pour un seuil de 300 g, « Suffisant » à 301 g | Conforme | ✅ |
+| TC-S07-08 | S-07 | API | Formulaire de modification *(ajout T-16)* | Valeurs préremplies | Conforme | ✅ |
+| TC-S07-09 | S-07 | API (cas d'erreur) | Seuil d'alerte négatif *(ajout T-16)* | Refus 422, message, rien d'enregistré | Conforme | ✅ |
+| TC-S07-10 | S-07 | API | Virgule décimale *(ajout T-16)* | `1,5` enregistré comme 1.5 | Conforme | ✅ |
+| TC-S07-11 | S-07 | API (cas d'erreur) | Saisie après une erreur *(ajout T-16)* | La saisie reste dans le formulaire | Conforme | ✅ |
+| TC-S07-12 | S-07 | API (cas d'erreur) | Ingrédient inexistant *(ajout T-16)* | Réponse 404, rien d'enregistré | Conforme | ✅ |
+| TC-S07-13 | S-07 | API (cas d'erreur) | Enregistrement par le chef et par la gestion centrale *(ajout T-16)* | Refus 403, rien d'enregistré | Conforme (2 variantes) | ✅ |
+| TC-S07-14 | S-07 | API (cas d'erreur) | Accès sans session *(ajout T-16)* | Redirection, rien d'enregistré | Conforme | ✅ |
+| TC-S07-15 | S-07 | API | Suppression d'un ingrédient qui a un stock *(ajout T-16)* | Stock supprimé avec l'ingrédient | Conforme | ✅ |
+| TC-S08-01 | S-08 | unitaire | Stock suffisant | Aucun ingrédient manquant | Conforme | ✅ |
+| TC-S08-02 | S-08 | unitaire | Stock égal au besoin | Aucun ingrédient manquant | Conforme | ✅ |
+| TC-S08-03 | S-08 | unitaire | Stock insuffisant | Ingrédient manquant | Conforme | ✅ |
+| TC-S08-04 | S-08 | unitaire | Ingrédient absent du stock | Ingrédient manquant | Conforme | ✅ |
+| TC-S08-05 | S-08 | unitaire | Même ingrédient sur plusieurs lignes | Quantités additionnées | Conforme | ✅ |
+| TC-S08-06 | S-08 | unitaire | Plusieurs ingrédients manquants | Triés, sans doublon | Conforme | ✅ |
+| TC-S08-07 | S-08 | unitaire | Liste vide | Aucun ingrédient manquant | Conforme | ✅ |
+| TC-S08-08 | S-08 | API | Liste des recettes à valider | Recette à valider affichée, brouillon masqué | Conforme | ✅ |
+| TC-S08-09 | S-08 | API | Page de validation | Coût, allergènes et nutrition affichés | Conforme | ✅ |
+| TC-S08-10 | S-08 | API | Validation avec stock suffisant | Statut `VALIDEE`, retour à la liste | Conforme | ✅ |
+| TC-S08-11 | S-08 | API (cas d'erreur) | Validation avec stock insuffisant | Refus 409, statut inchangé | Conforme | ✅ |
+| TC-S08-12 | S-08 | API (cas d'erreur) | Validation sans stock saisi | Refus 409, statut inchangé | Conforme | ✅ |
+| TC-S08-13 | S-08 | API | Bouton de validation selon le stock | Masqué sans stock, visible avec stock | Conforme | ✅ |
+| TC-S08-14 | S-08 | API | Refus avec motif | Statut `REFUSEE`, motif enregistré sans les espaces autour | Conforme | ✅ |
+| TC-S08-15 | S-08 | API (cas d'erreur) | Refus sans motif | Refus 422, message, statut inchangé | Conforme | ✅ |
+| TC-S08-16 | S-08 | API (cas d'erreur) | Accès par le chef | Refus 403, statut inchangé | Conforme | ✅ |
+| TC-S08-17 | S-08 | API (cas d'erreur) | Accès sans session | Redirection, statut inchangé | Conforme | ✅ |
+| TC-S08-18 | S-08 | API (cas d'erreur) | Recette qui n'est pas à valider | Réponse 404, statut inchangé | Conforme (3 variantes) | ✅ |
+| TC-S08-19 | S-08 | API (cas d'erreur) | Recette inexistante | Réponse 404 | Conforme | ✅ |
+| TC-S08-20 | S-08 | API | Motif sur la fiche de la recette | Motif affiché | Conforme | ✅ |
+| TC-S08-21 | S-08 | API | Navigation de l'intendant | Liens vers les validations et le stock | Conforme | ✅ |
+| TC-S08-22 | S-08 | API | Navigation du chef | Liens masqués | Conforme | ✅ |
+| TC-S08-23 | S-08 | API (cas d'erreur) | Recette dont un seul des deux ingrédients manque *(ajout T-16)* | Seul l'ingrédient manquant est listé, refus 409, message, statut inchangé | Conforme | ✅ |
+| TC-S08-24 | S-08 | API | Validation après saisie du stock dans le formulaire de S-07 *(ajout T-16)* | Refusée avant la saisie, acceptée après | Conforme | ✅ |
+| TC-S08-25 | S-08 | API (cas d'erreur) | Accès par la gestion centrale *(ajout T-16)* | Refus 403, statut inchangé | Conforme | ✅ |
 
 ### Correspondance avec les critères d'acceptation
 
-S-04, S-05 et S-06 n'ont pas de critères d'acceptation écrits dans leur issue. Elles sont comparées au texte de la story et aux contrats de T-23, T-25 et T-26.
+S-04 à S-08 n'ont pas de critères d'acceptation écrits dans leur issue. Elles sont comparées au texte de la story et aux contrats de T-23, T-25, T-26, T-28 et T-27.
 
 | Story | Critère | Cas de test |
 | --- | --- | --- |
@@ -128,6 +168,16 @@ S-04, S-05 et S-06 n'ont pas de critères d'acceptation écrits dans leur issue.
 | S-06 | Un brouillon passe à « à valider » | 01, 09 |
 | S-06 | Un autre statut ne permet pas de proposer | 02, 07 |
 | S-06 | Seul le chef peut proposer | 03, 04, 06, 08, 10 |
+| S-07 | Saisir et modifier le stock d'un ingrédient | 01, 05, 08, 10 |
+| S-07 | Voir le stock de tous les ingrédients | 06, 07 |
+| S-07 | Valeurs négatives ou non numériques refusées | 02, 04, 09, 11 |
+| S-07 | Réservé à l'intendant | 03, 13, 14 |
+| S-07 | Stock rattaché à un ingrédient existant | 12, 15 |
+| S-08 | Coût, nutrition, allergènes et ingrédients manquants visibles avant de décider | 01 à 07, 09, 23 |
+| S-08 | Validation seulement si le stock suffit | 10, 11, 12, 13, 24 |
+| S-08 | Refus avec un motif obligatoire | 14, 15, 20 |
+| S-08 | Seules les recettes à valider sont traitées | 08, 18, 19 |
+| S-08 | Réservé à l'intendant | 16, 17, 21, 22, 25 |
 
 ## 3. Anomalies relevées
 
@@ -153,15 +203,16 @@ contournement nécessaire · **mineure** : gêne sans conséquence fonctionnelle
 
 | Zone non couverte | Pourquoi | Quand on la couvre |
 | --- | --- | --- |
-| Comparaison de S-07 et S-08 aux critères | Code mergé pendant cette tâche (T-28, T-27) ; leurs tests existants passent, mais les cas manquants n'ont pas été recherchés | Suite de T-16 |
 | Modification et suppression d'un ingrédient sans session | Critère de S-01, hors du périmètre S-02 à S-06 | *à renseigner* |
 | Rôle « administrateur » de S-05 | Absent des rôles du projet, à confirmer avec le PO (T-25) | Après la réponse du PO |
 | Rendu visuel des pages | Les tests vérifient le contenu HTML, pas l'affichage | Démo au PO |
 
 ## 6. Sortie brute de la suite de tests
 
-Résumé de `pytest -v` sur toute la suite, y compris les tests hors du périmètre S-02 à S-06 :
+Résumé de `pytest -v` sur toute la suite, y compris les tests hors du périmètre S-02 à S-08, relancée le 10/12/2026 à la fin de T-16 :
 
 ```
-158 passed in 28.21s
+215 passed, 1 warning in 42.57s
 ```
+
+L'avertissement vient de la bibliothèque de test (`StarletteDeprecationWarning` sur `httpx`), pas du code du projet.
