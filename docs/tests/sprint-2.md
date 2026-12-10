@@ -9,8 +9,8 @@
 
 | Indicateur | Valeur |
 | --- | --- |
-| Cas de test exécutés | 143 (S-02 à S-08), dont 37 ajoutés par T-16 |
-| Réussis | 143 |
+| Cas de test exécutés | 144 (S-02 à S-08), dont 38 ajoutés par T-16 |
+| Réussis | 144 |
 | Échoués | 0 |
 | Non exécutés (bloqués) | 0 |
 | Couverture (si mesurée) | non mesurée |
@@ -86,6 +86,7 @@ Verdict : *les tests automatisés de S-02 à S-08 sont tous réussis ; la valida
 | TC-S04-19 | S-04 | API | Allergène commun à deux ingrédients *(ajout T-16)* | Affiché une seule fois | Conforme | ✅ |
 | TC-S04-20 | S-04 | API | Fiche après modification d'un ingrédient *(ajout T-16)* | Recalculée : 1,10 € et 190,0 kcal | Conforme | ✅ |
 | TC-S04-21 | S-04 | API | Fiche vue par l'intendant et la gestion centrale *(ajout T-16)* | Page affichée avec le coût | Conforme (2 variantes) | ✅ |
+| TC-S04-22 | S-04 | API (cas d'erreur) | Fiche d'une recette sans aucun ingrédient *(ajout T-16, correction de B-04)* | Page affichée, nutrition « Non disponible » | Conforme | ✅ |
 | TC-S05-01 | S-05 | unitaire | Rôle autorisé | Accès accordé | Conforme | ✅ |
 | TC-S05-02 | S-05 | unitaire | Plusieurs rôles autorisés | Accès accordé | Conforme | ✅ |
 | TC-S05-03 | S-05 | unitaire | Rôle non autorisé | Erreur 403 | Conforme | ✅ |
@@ -160,7 +161,7 @@ S-04 à S-08 n'ont pas de critères d'acceptation écrits dans leur issue. Elles
 | S-03 | Recette sans ingrédient refusée | 07, 18 |
 | S-03 | Nouvelle recette en brouillon | 01, 04 |
 | S-04 | Voir le coût | 01 à 03, 12, 20 |
-| S-04 | Voir la nutrition pour 100 g | 04 à 07, 13, 20 |
+| S-04 | Voir la nutrition pour 100 g | 04 à 07, 13, 20, 22 |
 | S-04 | Voir les allergènes | 08 à 10, 14, 15, 19 |
 | S-04 | Fiche accessible aux utilisateurs connectés | 11, 16, 17, 18, 21 |
 | S-05 | Accès autorisé ou refusé selon le rôle | 01, 02, 03, 06, 07 |
@@ -188,7 +189,7 @@ Comportements observés lors de T-16, sans échec de test : aucun critère écri
 | B-01 | hors suite | Une recette `VALIDEE` peut être modifiée et reste `VALIDEE`, sans nouvelle validation | *à renseigner* | *à renseigner avec le PO* | ouverte |
 | B-02 | hors suite | S-03 parle du chef, mais tout compte connecté, par exemple un intendant, peut créer, modifier et supprimer des recettes et des ingrédients | *à renseigner* | *à renseigner avec le PO* | ouverte |
 | B-03 | hors suite | Le même ingrédient peut figurer sur plusieurs lignes d'une recette | *à renseigner* | *à renseigner avec le PO* | ouverte |
-| B-04 | hors suite | La fiche d'une recette sans aucune ligne répond 500. Ce cas n'a été obtenu qu'en créant la recette directement en base, le formulaire exigeant un ingrédient | mineure | *à renseigner* | ouverte |
+| B-04 | TC-S04-22 | La fiche d'une recette sans aucune ligne répond 500. Ce cas n'a été obtenu qu'en créant la recette directement en base, le formulaire exigeant un ingrédient | mineure | corrigée au sprint 3, le 10/12/2026 | corrigée |
 
 *Gravité* — **bloquante** : empêche d'utiliser la fonctionnalité · **majeure** : résultat faux ou
 contournement nécessaire · **mineure** : gêne sans conséquence fonctionnelle.
@@ -209,10 +210,10 @@ contournement nécessaire · **mineure** : gêne sans conséquence fonctionnelle
 
 ## 6. Sortie brute de la suite de tests
 
-Résumé de `pytest -v` sur toute la suite, y compris les tests hors du périmètre S-02 à S-08, relancée le 10/12/2026 à la fin de T-16 :
+Résumé de `pytest -v` sur toute la suite, y compris les tests hors du périmètre S-02 à S-08, relancée le 10/12/2026 après la correction de B-04 :
 
 ```
-215 passed, 1 warning in 42.57s
+237 passed, 1 warning in 55.30s
 ```
 
 L'avertissement vient de la bibliothèque de test (`StarletteDeprecationWarning` sur `httpx`), pas du code du projet.

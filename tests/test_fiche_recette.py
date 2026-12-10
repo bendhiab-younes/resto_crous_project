@@ -140,3 +140,23 @@ def test_TC_S04_21_fiche_visible_par_les_autres_roles(client_avec_role, recette,
 
     assert reponse.status_code == 200
     assert "0,70 €" in reponse.text
+
+
+def test_TC_S04_22_fiche_d_une_recette_sans_ingredient(client_connecte, db, utilisateur):
+    # Le formulaire exige un ingrédient : la recette est créée directement en base (B-04).
+    plat = Recette(
+        titre="Recette vide",
+        type=TypePlat.LEGUME,
+        vegetarien=True,
+        procedure="Rien.",
+        auteur=utilisateur,
+    )
+    db.add(plat)
+    db.commit()
+
+    reponse = fiche(client_connecte, plat)
+
+    assert reponse.status_code == 200
+    assert "Recette vide" in reponse.text
+    assert "0,00 €" in reponse.text
+    assert "Non disponible : la recette n'a aucun ingrédient." in reponse.text

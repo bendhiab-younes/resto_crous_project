@@ -112,7 +112,7 @@ def afficher_fiche(
         {
             "recette": recette,
             "cout": cout_recette(recette.lignes),
-            "nutrition": nutrition_pour_100g(recette.lignes),
+            "nutrition": nutrition_pour_100g(recette.lignes) if recette.lignes else None,
             "allergenes": allergenes_recette(recette.lignes),
             "erreur": erreur,
         },

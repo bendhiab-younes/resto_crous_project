@@ -47,6 +47,7 @@
 
   <section>
     <h2>Nutrition pour 100 g</h2>
+    {% if nutrition %}
     <table>
       <tr><th>Calories</th><th>Protéines</th><th>Glucides</th><th>Lipides</th></tr>
       <tr>
@@ -56,6 +57,9 @@
         <td>{{ decimal(nutrition.lipides, "%.1f") }}</td>
       </tr>
     </table>
+    {% else %}
+    <p>Non disponible : la recette n'a aucun ingrédient.</p>
+    {% endif %}
   </section>
 
   <section>
