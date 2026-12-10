@@ -1,10 +1,11 @@
 from collections.abc import Callable
 
 from fastapi import Depends, HTTPException, Request, status
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.models import Role, SessionUtilisateur, Utilisateur
+from app.models import Notification, Role, SessionUtilisateur, Utilisateur
 
 COOKIE_SESSION = "session"
 
@@ -15,6 +16,16 @@ def utilisateur_connecte(request: Request, db: Session = Depends(get_db)) -> Uti
     utilisateur = session.utilisateur if session else None
     # Lu par base.html pour afficher la navigation.
     request.state.utilisateur = utilisateur
+    # Lu par base.html pour le lien « Notifications » (S-20).
+    request.state.notifications_non_lues = (
+        db.scalar(
+            select(func.count())
+            .select_from(Notification)
+            .where(Notification.utilisateur_id == utilisateur.id, Notification.lue.is_(False))
+        )
+        if utilisateur
+        else 0
+    )
     return utilisateur
 
 

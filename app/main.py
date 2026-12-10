@@ -9,7 +9,17 @@ from fastapi.staticfiles import StaticFiles
 from app import models  # noqa: F401
 from app.database import SessionLocal, init_db
 from app.donnees_initiales import charger_allergenes
-from app.routers import connexion, ingredients, menu_du_jour, menus, pages, recettes, stocks, validations
+from app.routers import (
+    connexion,
+    ingredients,
+    menu_du_jour,
+    menus,
+    notifications,
+    pages,
+    recettes,
+    stocks,
+    validations,
+)
 from app.templating import templates
 
 
@@ -31,6 +41,7 @@ app.include_router(stocks.router)
 app.include_router(validations.router)
 app.include_router(menus.router)
 app.include_router(menu_du_jour.router)
+app.include_router(notifications.router)
 
 
 @app.exception_handler(status.HTTP_403_FORBIDDEN)

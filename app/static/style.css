@@ -449,3 +449,12 @@ td form {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Notifications */
+.notification-non-lue td:nth-child(2) {
+  font-weight: 700;
+}
+
+.notification-lue {
+  color: var(--gris);
+}
