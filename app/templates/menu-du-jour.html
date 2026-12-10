@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block titre %}Menu du jour{% endblock %}
+
+{% block contenu %}
+{% set libelles = {
+  "PROTEINE": "Protéine",
+  "FECULENT": "Féculent",
+  "LEGUME": "Légume",
+  "VEGETARIEN": "Plat végétarien",
+} %}
+<h1>Menu du {{ jour.strftime("%d/%m/%Y") }}</h1>
+{% if menu %}
+<p>Semaine {{ menu.semaine_cycle }} du cycle</p>
+<div class="fiche">
+  <section>
+    <h2>Au menu</h2>
+    <table>
+      <tr><th>Plat</th><th>Recette</th></tr>
+      {% for ligne in menu.lignes %}
+      <tr><td>{{ libelles[ligne.emplacement.value] }}</td><td>{{ ligne.recette.titre }}</td></tr>
+      {% endfor %}
+    </table>
+  </section>
+</div>
+{% else %}
+<p>Aucun menu n'est prévu aujourd'hui.</p>
+{% endif %}
+{% endblock %}
