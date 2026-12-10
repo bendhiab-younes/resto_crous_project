@@ -9,6 +9,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.auth import exiger_role
+from app.calculs import allergenes_menu, cout_menu, nutrition_menu
 from app.database import get_db
 from app.models import LigneMenu, Menu, Recette, Role, StatutRecette, TypePlat
 from app.notifications import notifier_manquants
@@ -161,7 +162,17 @@ def creer(
 @router.get("/{menu_id}", response_class=HTMLResponse)
 def detail(request: Request, menu_id: int, db: Session = Depends(get_db)):
     menu = menu_ou_404(db, menu_id)
-    return templates.TemplateResponse(request, "menus/detail.html", {"menu": menu})
+    recettes = [ligne.recette for ligne in menu.lignes]
+    return templates.TemplateResponse(
+        request,
+        "menus/detail.html",
+        {
+            "menu": menu,
+            "cout": cout_menu(recettes),
+            "allergenes": allergenes_menu(recettes),
+            "nutrition": nutrition_menu(recettes),
+        },
+    )
 
 
 @router.get("/{menu_id}/modifier", response_class=HTMLResponse)

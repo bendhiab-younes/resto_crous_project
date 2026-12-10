@@ -1,0 +1,18 @@
+{% macro decimal(valeur) %}{{ "%.1f" | format(valeur) | replace(".", ",") }}{% endmacro %}
+  <section>
+    <h2>Allergènes</h2>
+    <p>{{ allergenes | join(", ") if allergenes else "Aucun" }}</p>
+  </section>
+
+  <section>
+    <h2>Valeur nutritionnelle approximative (moyenne pour 100 g)</h2>
+    <table>
+      <tr><th>Calories</th><th>Protéines</th><th>Glucides</th><th>Lipides</th></tr>
+      <tr>
+        <td>{{ decimal(nutrition.calories) }}</td>
+        <td>{{ decimal(nutrition.proteines) }}</td>
+        <td>{{ decimal(nutrition.glucides) }}</td>
+        <td>{{ decimal(nutrition.lipides) }}</td>
+      </tr>
+    </table>
+  </section>
