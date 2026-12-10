@@ -2,7 +2,7 @@ from datetime import date
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Form, HTTPException, Request, status
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -12,6 +12,7 @@ from app.auth import exiger_role
 from app.calculs import allergenes_menu, cout_menu, nutrition_menu
 from app.database import get_db
 from app.models import LigneMenu, Menu, Recette, Role, StatutRecette, TypePlat
+from app.pdf import pdf_menu
 from app.templating import templates
 
 router = APIRouter(prefix="/menus", dependencies=[Depends(exiger_role(Role.INTENDANT))])
@@ -169,6 +170,16 @@ def detail(request: Request, menu_id: int, db: Session = Depends(get_db)):
             "allergenes": allergenes_menu(recettes),
             "nutrition": nutrition_menu(recettes),
         },
+    )
+
+
+@router.get("/{menu_id}/pdf")
+def telecharger_pdf(menu_id: int, db: Session = Depends(get_db)):
+    menu = menu_ou_404(db, menu_id)
+    return Response(
+        pdf_menu(menu, allergenes_menu([ligne.recette for ligne in menu.lignes])),
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="menu-{menu.jour.isoformat()}.pdf"'},
     )
 
 

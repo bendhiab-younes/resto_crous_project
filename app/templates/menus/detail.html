@@ -13,6 +13,7 @@
 <p>Semaine {{ menu.semaine_cycle }} du cycle</p>
 <div class="actions-formulaire">
   <a class="bouton" href="/menus/{{ menu.id }}/modifier">Modifier</a>
+  <a class="bouton bouton-secondaire" href="/menus/{{ menu.id }}/pdf">Télécharger le PDF</a>
   <form method="post" action="/menus/{{ menu.id }}/supprimer">
     <button type="submit">Supprimer</button>
   </form>
