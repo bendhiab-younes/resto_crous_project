@@ -11,6 +11,7 @@
     <a href="/">Gestionnaire de menus et de recettes</a>
     {% if request.state.utilisateur %}
     <nav>
+      <a href="/menu-du-jour">Menu du jour</a>
       <a href="/ingredients">Ingrédients</a>
       <a href="/recettes">Recettes</a>
       {% if request.state.utilisateur.role == "INTENDANT" %}
@@ -23,7 +24,10 @@
       </form>
     </nav>
     {% else %}
-    <nav><a href="/connexion">Connexion</a></nav>
+    <nav>
+      <a href="/menu-du-jour">Menu du jour</a>
+      <a href="/connexion">Connexion</a>
+    </nav>
     {% endif %}
   </header>
   <main>
