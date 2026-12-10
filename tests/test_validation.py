@@ -195,3 +195,52 @@ def test_TC_S08_22_navigation_masquee_pour_le_chef(client_connecte):
 
     assert 'href="/validations"' not in texte
     assert 'href="/stocks"' not in texte
+
+
+def test_TC_S08_23_manquants_listes_et_validation_refusee(intendant, db, utilisateur, farine):
+    lait = Ingredient(nom="Lait", cout_par_kg=1, calories=50, proteines=3, glucides=5, lipides=2)
+    plat = Recette(
+        titre="Crêpes au lait",
+        type=TypePlat.VEGETARIEN,
+        vegetarien=True,
+        procedure="Mélanger.",
+        statut=StatutRecette.A_VALIDER,
+        auteur=utilisateur,
+        lignes=[
+            LigneRecette(ingredient=farine, quantite=200),
+            LigneRecette(ingredient=lait, quantite=300),
+        ],
+    )
+    db.add(plat)
+    db.commit()
+    mettre_en_stock(db, farine, 500)
+    mettre_en_stock(db, lait, 299)
+
+    texte = intendant.get(f"/validations/{plat.id}").text
+    reponse = valider(intendant, plat)
+
+    assert "<li>Lait</li>" in texte
+    assert "<li>Farine</li>" not in texte
+    assert reponse.status_code == 409
+    assert "Stock insuffisant : la recette ne peut pas être validée." in reponse.text
+    assert statut(db, plat) is StatutRecette.A_VALIDER
+
+
+def test_TC_S08_24_validation_apres_saisie_du_stock(intendant, db, farine, recette):
+    assert valider(intendant, recette).status_code == 409
+
+    intendant.post(
+        f"/stocks/{farine.id}", data={"quantite_disponible": "200", "seuil_alerte": "0"}
+    )
+
+    assert valider(intendant, recette).status_code == 303
+    assert statut(db, recette) is StatutRecette.VALIDEE
+
+
+def test_TC_S08_25_interdit_a_la_gestion_centrale(client_avec_role, db, recette):
+    client = client_avec_role(Role.GESTION_CENTRALE)
+
+    assert client.get("/validations").status_code == 403
+    assert valider(client, recette).status_code == 403
+    assert refuser(client, recette).status_code == 403
+    assert statut(db, recette) is StatutRecette.A_VALIDER
