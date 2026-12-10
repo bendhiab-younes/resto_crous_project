@@ -165,9 +165,9 @@ textarea {
   font-weight: 400;
 }
 
-main > form > p > label > input:not([type="checkbox"]),
-main > form > p > label > select,
-main > form > p > label > textarea {
+main form p > label > input:not([type="checkbox"]),
+main form p > label > select,
+main form p > label > textarea {
   display: block;
   width: 100%;
   margin-top: 0.25rem;
@@ -399,6 +399,65 @@ td form {
 
 .fiche-procedure {
   white-space: pre-line;
+}
+
+/* Menus */
+.aide-formulaire {
+  margin: 0 0 0.5rem;
+  color: var(--gris);
+  font-weight: 400;
+}
+
+.tableau-menus td:last-child,
+.tableau-menu-plats td:last-child {
+  white-space: nowrap;
+}
+
+/* Menu du jour */
+.menu-jour {
+  max-width: 56rem;
+}
+
+.menu-jour-sur-titre {
+  margin: 0 0 0.25rem;
+  color: var(--rouge-fonce);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.menu-jour-cycle {
+  margin-top: 0;
+  color: var(--gris);
+  font-size: 1.1rem;
+}
+
+.menu-jour-cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.menu-jour-carte {
+  padding: 1.25rem;
+  border-top: 4px solid var(--rouge);
+  border-radius: var(--rayon);
+  background: var(--blanc);
+}
+
+.menu-jour-emplacement {
+  margin: 0 0 0.5rem;
+  color: var(--gris);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.menu-jour-carte h2 {
+  margin: 0;
+  font-size: 1.25rem;
 }
 
 /* Validations */

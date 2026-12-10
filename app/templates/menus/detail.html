@@ -11,11 +11,12 @@
 } %}
 <h1>Menu du {{ menu.jour.strftime("%d/%m/%Y") }}</h1>
 <p>Semaine {{ menu.semaine_cycle }} du cycle</p>
+
 <div class="actions-formulaire">
   <a class="bouton" href="/menus/{{ menu.id }}/modifier">Modifier</a>
   <a class="bouton bouton-secondaire" href="/menus/{{ menu.id }}/pdf">Télécharger le PDF</a>
   <form method="post" action="/menus/{{ menu.id }}/supprimer">
-    <button type="submit">Supprimer</button>
+    <button type="submit" class="bouton bouton-secondaire">Supprimer</button>
   </form>
 </div>
 
@@ -25,18 +26,25 @@
     <p class="fiche-chiffre">{{ "%.2f" | format(cout) | replace(".", ",") }} €</p>
   </section>
 
-{% include "menus/_allergenes_nutrition.html" %}
+  {% include "menus/_allergenes_nutrition.html" %}
 
   <section>
-    <h2>Plats</h2>
-    <table>
-      <tr><th>Emplacement</th><th>Recette</th></tr>
-      {% for ligne in menu.lignes %}
-      <tr>
-        <td>{{ libelles[ligne.emplacement.value] }}</td>
-        <td><a href="/recettes/{{ ligne.recette.id }}/fiche">{{ ligne.recette.titre }}</a></td>
-      </tr>
-      {% endfor %}
+    <h2>Plats du menu</h2>
+    <table class="tableau-menu-plats">
+      <thead>
+        <tr>
+          <th scope="col">Emplacement</th>
+          <th scope="col">Recette</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ligne in menu.lignes %}
+        <tr>
+          <td>{{ libelles[ligne.emplacement.value] }}</td>
+          <td><a href="/recettes/{{ ligne.recette.id }}/fiche">{{ ligne.recette.titre }}</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
     </table>
   </section>
 </div>

@@ -11,27 +11,39 @@
   "vegetarien": "Plat végétarien",
 } %}
 <h1>{{ "Modifier le menu" if menu else "Nouveau menu" }}</h1>
+<p><a href="/menus">Retour aux menus</a></p>
+
 <form method="post" action="/menus{% if menu %}/{{ menu.id }}{% endif %}">
   <p>
     <label for="jour">Jour
-      <input id="jour" name="jour" type="date" value="{{ saisie.jour }}">
+      <input id="jour" name="jour" type="date" value="{{ saisie.jour }}" required{% if erreurs.jour %} aria-invalid="true" aria-describedby="erreur-jour"{% endif %}>
     </label>
-    {% if erreurs.jour %}<strong>{{ erreurs.jour }}</strong>{% endif %}
+    {% if erreurs.jour %}<strong id="erreur-jour">{{ erreurs.jour }}</strong>{% endif %}
   </p>
-  {% for champ, type_plat in emplacements %}
-  <p>
-    <label for="{{ champ }}">{{ libelles[champ] }}
-      <select id="{{ champ }}" name="{{ champ }}">
-        <option value=""></option>
-        {% for recette in recettes_par_type[type_plat.value] %}
-        <option value="{{ recette.id }}"{% if recette.id | string == saisie[champ] %} selected{% endif %}>{{ recette.titre }}</option>
-        {% endfor %}
-      </select>
-    </label>
-    {% if erreurs[champ] %}<strong>{{ erreurs[champ] }}</strong>{% endif %}
-  </p>
-  {% endfor %}
+
+  <fieldset>
+    <legend>Plats du menu</legend>
+    <p class="aide-formulaire">Choisissez une recette validée pour chaque emplacement.</p>
+    {% for champ, type_plat in emplacements %}
+    <p>
+      <label for="{{ champ }}">{{ libelles[champ] }}
+        <select id="{{ champ }}" name="{{ champ }}" required{% if erreurs[champ] %} aria-invalid="true" aria-describedby="erreur-{{ champ }}"{% endif %}>
+          <option value="">Choisir une recette</option>
+          {% for recette in recettes_par_type[type_plat.value] %}
+          <option value="{{ recette.id }}"{% if recette.id | string == saisie[champ] %} selected{% endif %}>{{ recette.titre }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      {% if erreurs[champ] %}<strong id="erreur-{{ champ }}">{{ erreurs[champ] }}</strong>{% endif %}
+    </p>
+    {% endfor %}
+  </fieldset>
+
   <p>Seules les recettes validées sont proposées.</p>
-  <button type="submit">Enregistrer</button>
+
+  <div class="actions-formulaire">
+    <button type="submit" class="bouton">Enregistrer</button>
+    <a href="/menus">Annuler</a>
+  </div>
 </form>
 {% endblock %}
