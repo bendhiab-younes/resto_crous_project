@@ -40,7 +40,7 @@ n'est pas ici (ou exporté ici depuis le board GitHub Projects) n'existe pas pou
 | Code + git + documentation | dépôt, `CONTRIBUTING.md`, `docs/` | à produire à partir du sprint 1 |
 | Rapport | `docs/rapport/` | brouillon évolutif commencé, à compléter jusqu'à la clôture |
 | Modélisation UML ou Gantt | `docs/uml/`, `docs/planning-gantt.md` | première version faite |
-| Rapports de tests | `docs/tests/` | template prêt, un rapport par sprint |
+| Rapports de tests | `docs/tests/` | sprint 1 rédigé, un rapport par sprint |
 | Comptes rendus de réunions | `docs/reunions/` | template + CR de cadrage |
 | Définition des sprints et estimations | `docs/sprints/`, `docs/backlog/` | faits (capacité à renseigner) |
 | Rétrospective du projet | rétros de sprint + `docs/rapport/` | par sprint, consolidée en sprint 5 |

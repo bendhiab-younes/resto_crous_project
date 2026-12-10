@@ -6,12 +6,13 @@ estimation et heures réelles, démo, tests, bilan chiffré et rétrospective.
 | Sprint | Séance | Page | Objectif | Pts planifiés | Capacité (h) | Vélocité |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 17/09 → 06/11 | [sprint-0.md](sprint-0.md) | Cadrage : dépôt, stack, outils de suivi, règles d'équipe | 0 | non renseignée | — |
-| 1 | 06/11 | [sprint-1.md](sprint-1.md) | Connexion et ingrédients (S-01, S-02) | 10 | 12 + hors séance | *à renseigner* |
-| 2 | 09/11 | *à créer* | Recettes, calculs, stock (S-03, S-04, S-07) | 13 | 12 + hors séance | |
-| 3 | 10/12 | *à créer* | Validation et menus (S-06, S-08, S-09, S-10, S-12) | 16 | 12 + hors séance | |
-| 4 | 17/12 | *à créer* | Clôture : démo finale, présentation, rapport | 0 | 12 | |
+| 1 | 06/11 | [sprint-1.md](sprint-1.md) | Connexion et ingrédients (S-01, S-02) | 10 | 12 + hors séance | 10 |
+| 2 | 09/11 | [sprint-2.md](sprint-2.md) | Recettes, rôles, stock et validation (S-03 à S-08) | 24 | 12 + hors séance | 24 |
+| 3 | 10/12 | [sprint-3.md](sprint-3.md) | Menus, notifications et livrables finaux (S-09 à S-16, S-19, S-20) | 29 | 12 + hors séance | |
+| 4 | 17/12 | — | Présentation finale | 0 | — | — |
 
-Les stories « à placer » (29 points) entrent dans un sprint dès que la vélocité le permet. Détail
+Le sprint 2 a avancé S-05, S-06 et S-08, et livré en plus S-17 et S-18. Le sprint 3 reprend toutes les
+stories restantes, sauf S-21 et S-22 (`Could`), qui restent au backlog. Détail
 du calendrier : [`../planning-gantt.md`](../planning-gantt.md).
 
 Nouveau sprint : copier [`TEMPLATE-sprint.md`](TEMPLATE-sprint.md) en `sprint-N.md` et le remplir
