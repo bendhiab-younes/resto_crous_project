@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block titre %}{{ "Modifier le menu" if menu else "Nouveau menu" }}{% endblock %}
+
+{% block contenu %}
+{% set libelles = {
+  "proteine_1": "Protéine 1",
+  "proteine_2": "Protéine 2",
+  "feculent": "Féculent",
+  "legume": "Légume",
+  "vegetarien": "Plat végétarien",
+} %}
+<h1>{{ "Modifier le menu" if menu else "Nouveau menu" }}</h1>
+<form method="post" action="/menus{% if menu %}/{{ menu.id }}{% endif %}">
+  <p>
+    <label for="jour">Jour
+      <input id="jour" name="jour" type="date" value="{{ saisie.jour }}">
+    </label>
+    {% if erreurs.jour %}<strong>{{ erreurs.jour }}</strong>{% endif %}
+  </p>
+  {% for champ, type_plat in emplacements %}
+  <p>
+    <label for="{{ champ }}">{{ libelles[champ] }}
+      <select id="{{ champ }}" name="{{ champ }}">
+        <option value=""></option>
+        {% for recette in recettes_par_type[type_plat.value] %}
+        <option value="{{ recette.id }}"{% if recette.id | string == saisie[champ] %} selected{% endif %}>{{ recette.titre }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    {% if erreurs[champ] %}<strong>{{ erreurs[champ] }}</strong>{% endif %}
+  </p>
+  {% endfor %}
+  <p>Seules les recettes validées sont proposées.</p>
+  <button type="submit">Enregistrer</button>
+</form>
+{% endblock %}

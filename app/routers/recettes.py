@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, Form, HTTPException, Request, status
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from pydantic import BaseModel
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.auth import exiger_connexion, exiger_role
@@ -270,8 +271,18 @@ def modifier(
     return enregistrer(request, db, formulaire, recette_ou_404(db, recette_id), auteur)
 
 
-@router.post("/{recette_id}/supprimer")
-def supprimer(recette_id: int, db: Session = Depends(get_db)):
-    db.delete(recette_ou_404(db, recette_id))
-    db.commit()
+@router.post("/{recette_id}/supprimer", response_class=HTMLResponse)
+def supprimer(request: Request, recette_id: int, db: Session = Depends(get_db)):
+    recette = recette_ou_404(db, recette_id)
+    db.delete(recette)
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        return afficher_fiche(
+            request,
+            recette,
+            erreur="Cette recette est utilisée dans un menu : suppression impossible.",
+            status_code=status.HTTP_409_CONFLICT,
+        )
     return RedirectResponse("/recettes", status_code=status.HTTP_303_SEE_OTHER)
