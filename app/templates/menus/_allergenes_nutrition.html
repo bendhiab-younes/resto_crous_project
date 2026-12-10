@@ -6,13 +6,22 @@
 
   <section>
     <h2>Valeur nutritionnelle approximative (moyenne pour 100 g)</h2>
-    <table>
-      <tr><th>Calories</th><th>Protéines</th><th>Glucides</th><th>Lipides</th></tr>
-      <tr>
-        <td>{{ decimal(nutrition.calories) }}</td>
-        <td>{{ decimal(nutrition.proteines) }}</td>
-        <td>{{ decimal(nutrition.glucides) }}</td>
-        <td>{{ decimal(nutrition.lipides) }}</td>
-      </tr>
+    <table class="tableau-nutrition">
+      <thead>
+        <tr>
+          <th scope="col">Calories</th>
+          <th scope="col">Protéines</th>
+          <th scope="col">Glucides</th>
+          <th scope="col">Lipides</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ decimal(nutrition.calories) }}</td>
+          <td>{{ decimal(nutrition.proteines) }}</td>
+          <td>{{ decimal(nutrition.glucides) }}</td>
+          <td>{{ decimal(nutrition.lipides) }}</td>
+        </tr>
+      </tbody>
     </table>
   </section>

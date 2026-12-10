@@ -9,23 +9,27 @@
   "LEGUME": "Légume",
   "VEGETARIEN": "Plat végétarien",
 } %}
-<h1>Menu du {{ jour.strftime("%d/%m/%Y") }}</h1>
-{% if menu %}
-<p>Semaine {{ menu.semaine_cycle }} du cycle</p>
-<div class="fiche">
-  <section>
-    <h2>Au menu</h2>
-    <table>
-      <tr><th>Plat</th><th>Recette</th></tr>
-      {% for ligne in menu.lignes %}
-      <tr><td>{{ libelles[ligne.emplacement.value] }}</td><td>{{ ligne.recette.titre }}</td></tr>
-      {% endfor %}
-    </table>
-  </section>
+<section class="menu-jour">
+  <p class="menu-jour-sur-titre">Restauration universitaire</p>
+  <h1>Menu du {{ jour.strftime("%d/%m/%Y") }}</h1>
 
-{% include "menus/_allergenes_nutrition.html" %}
-</div>
-{% else %}
-<p>Aucun menu n'est prévu aujourd'hui.</p>
-{% endif %}
+  {% if menu %}
+  <p class="menu-jour-cycle">Semaine {{ menu.semaine_cycle }} du cycle</p>
+
+  <div class="menu-jour-cartes">
+    {% for ligne in menu.lignes %}
+    <article class="menu-jour-carte">
+      <p class="menu-jour-emplacement">{{ libelles[ligne.emplacement.value] }}</p>
+      <h2>{{ ligne.recette.titre }}</h2>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="fiche">
+    {% include "menus/_allergenes_nutrition.html" %}
+  </div>
+  {% else %}
+  <p class="message-vide">Aucun menu n'est prévu aujourd'hui.</p>
+  {% endif %}
+</section>
 {% endblock %}
