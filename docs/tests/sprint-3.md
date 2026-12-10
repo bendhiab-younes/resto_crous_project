@@ -3,7 +3,7 @@
 - **Périmètre testé** : stories S-09 à S-20 (tâche T-18). S-17 et S-18, livrées au sprint 2 sans être engagées, sont présentées au PO avec le sprint 3.
 - **Responsable des tests** : Youssef Essid
 - **Environnement** : Python 3.12.10, SQLite, `pytest 9.2.0`, Windows 11
-- **Commande** : `pytest -v`, sur `dev` au commit `603a079`
+- **Commande** : `pytest -v`, sur `main` au commit `4f9e128`, après le merge de T-39 et la correction de B-04
 
 ## 1. Synthèse
 
@@ -127,7 +127,7 @@ S-09 à S-20 n'ont pas de critères d'acceptation écrits dans leur issue. Elles
 
 ## 3. Anomalies relevées
 
-Aucun cas de test de S-09 à S-20 n'échoue, et aucune nouvelle anomalie n'a été relevée. Les anomalies B-01 à B-04 du rapport du sprint 2 restent ouvertes.
+Aucun cas de test de S-09 à S-20 n'échoue, et aucune nouvelle anomalie n'a été relevée. Les anomalies B-01 à B-03 du rapport du sprint 2 restent ouvertes ; B-04 a été corrigée le 10/12/2026.
 
 | # | Cas de test | Description | Gravité | Décision | Statut |
 | --- | --- | --- | --- | --- | --- |
@@ -147,7 +147,6 @@ contournement nécessaire · **mineure** : gêne sans conséquence fonctionnelle
 | Zone non couverte | Pourquoi | Quand on la couvre |
 | --- | --- | --- |
 | Cas de test au nom de S-18 | Aucun test ne porte l'identifiant `TC_S18` ; S-18 est vérifiée par TC-S08-09 (coût, allergènes et nutrition sur la page de validation) et TC-S08-23, écrits pour S-08 | *à renseigner* |
-| Pages des menus de T-39 | T-39 n'était pas mergée au moment du rapport (`dev` au commit `603a079`) | Après le merge de T-39 |
 | Contenu visuel des PDF et des pages | Les tests vérifient que le document est un PDF et les données transmises, pas son rendu | Démo au PO |
 
 ## 6. Sortie brute de la suite de tests
@@ -233,7 +232,7 @@ tests/test_recette_pdf.py::test_TC_S17_08_lien_masque_sur_un_brouillon PASSED
 Résumé de `pytest -v` sur toute la suite, y compris les tests hors du périmètre S-09 à S-20 :
 
 ```
-236 passed, 1 warning in 43.72s
+237 passed, 1 warning in 42.62s
 ```
 
 L'avertissement vient de la bibliothèque de test (`StarletteDeprecationWarning` sur `httpx`), pas du code du projet.
