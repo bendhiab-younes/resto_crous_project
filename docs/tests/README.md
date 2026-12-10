@@ -8,7 +8,7 @@ rédigé au fil de l'eau (pas reconstitué à la fin), à partir du template
 | --- | --- |
 | 1 | [`sprint-1.md`](sprint-1.md) |
 | 2 | [`sprint-2.md`](sprint-2.md) |
-| 3 | *à créer* |
+| 3 | [`sprint-3.md`](sprint-3.md) |
 | 4 | *à créer* |
 | 5 | *consolidation pour le rapport final (T-18)* |
 
