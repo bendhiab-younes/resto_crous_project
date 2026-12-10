@@ -20,6 +20,13 @@
 
 <div class="fiche">
   <section>
+    <h2>Coût total</h2>
+    <p class="fiche-chiffre">{{ "%.2f" | format(cout) | replace(".", ",") }} €</p>
+  </section>
+
+{% include "menus/_allergenes_nutrition.html" %}
+
+  <section>
     <h2>Plats</h2>
     <table>
       <tr><th>Emplacement</th><th>Recette</th></tr>
