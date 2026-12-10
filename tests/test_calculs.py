@@ -3,9 +3,12 @@ from types import SimpleNamespace
 import pytest
 
 from app.calculs import (
+    allergenes_menu,
     allergenes_recette,
+    cout_menu,
     cout_recette,
     ingredients_manquants,
+    nutrition_menu,
     nutrition_pour_100g,
 )
 
@@ -131,3 +134,59 @@ def test_TC_S08_06_manquants_tries_sans_doublon():
 
 def test_TC_S08_07_liste_vide_aucun_manquant():
     assert ingredients_manquants([], {1: 10}) == []
+
+
+def recette_simple(cout_par_kg, quantite, calories, proteines, allergenes=()):
+    return SimpleNamespace(
+        lignes=[
+            ligne(
+                quantite,
+                ingredient(
+                    cout_par_kg=cout_par_kg,
+                    calories=calories,
+                    proteines=proteines,
+                    allergenes=allergenes,
+                ),
+            )
+        ]
+    )
+
+
+def test_TC_S13_01_cout_d_un_menu():
+    # 250 g à 8 €/kg = 2 €, et 500 g à 2 €/kg = 1 € : 3 € au total.
+    recettes = [recette_simple(8, 250, 0, 0), recette_simple(2, 500, 0, 0)]
+
+    assert cout_menu(recettes) == pytest.approx(3.0)
+
+
+def test_TC_S13_02_cout_d_un_menu_vide():
+    assert cout_menu([]) == 0
+
+
+def test_TC_S15_01_allergenes_d_un_menu_tries_sans_doublon():
+    recettes = [
+        recette_simple(1, 100, 0, 0, ["Lait", "Gluten"]),
+        recette_simple(1, 100, 0, 0, ["Œufs", "Lait"]),
+    ]
+
+    assert allergenes_menu(recettes) == ["Gluten", "Lait", "Œufs"]
+
+
+def test_TC_S15_02_menu_sans_allergene():
+    assert allergenes_menu([recette_simple(1, 100, 0, 0)]) == []
+
+
+def test_TC_S19_01_nutrition_approximative_moyenne_des_recettes():
+    # Une recette à 200 kcal et 10 g de protéines pour 100 g, l'autre à 100 kcal et 20 g :
+    # moyenne 150 kcal et 15 g.
+    recettes = [recette_simple(1, 300, 200, 10), recette_simple(1, 100, 100, 20)]
+
+    nutrition = nutrition_menu(recettes)
+
+    assert nutrition["calories"] == pytest.approx(150)
+    assert nutrition["proteines"] == pytest.approx(15)
+
+
+def test_TC_S19_02_nutrition_d_un_menu_vide_refusee():
+    with pytest.raises(ValueError):
+        nutrition_menu([])
