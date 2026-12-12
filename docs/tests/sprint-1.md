@@ -1,7 +1,7 @@
 # Rapport de tests — Sprint 1 — 09/11/2026
 
 - **Périmètre testé** : stories S-01, S-02 et tâche T-22
-- **Responsable des tests** : <nom>
+- **Responsable des tests** : Younes Ben Dhiab
 - **Environnement** : Python 3.12.16, SQLite, `pytest 9.2.0`, macOS, commit `83c1099` de `main`
 - **Commande** : `pytest -v`
 

@@ -146,7 +146,7 @@ contournement nécessaire · **mineure** : gêne sans conséquence fonctionnelle
 
 | Zone non couverte | Pourquoi | Quand on la couvre |
 | --- | --- | --- |
-| Cas de test au nom de S-18 | Aucun test ne porte l'identifiant `TC_S18` ; S-18 est vérifiée par TC-S08-09 (coût, allergènes et nutrition sur la page de validation) et TC-S08-23, écrits pour S-08 | *à renseigner* |
+| Cas de test au nom de S-18 | Aucun test ne porte l'identifiant `TC_S18` ; S-18 est vérifiée par TC-S08-09 (coût, allergènes et nutrition sur la page de validation) et TC-S08-23, écrits pour S-08 | Non prévu : la couverture existe sous l'identifiant de S-08 |
 | Contenu visuel des PDF et des pages | Les tests vérifient que le document est un PDF et les données transmises, pas son rendu | Démo au PO |
 
 ## 6. Sortie brute de la suite de tests
