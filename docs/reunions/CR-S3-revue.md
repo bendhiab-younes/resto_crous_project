@@ -1,9 +1,9 @@
 # CR — Revue du sprint 3 — Sprint 3 — 10/12/2026
 
 - **Type** : présentation rapide de l'avancement au PO
-- **Date et durée** : 10/12/2026, <durée>
-- **Présents** : <noms> — **PO** : enseignant présent
-- **Absents** : <noms>
+- **Date et durée** : 10/12/2026, 3 h (08:30–11:30)
+- **Présents** : Younes Ben Dhiab, Aziz Mdallel, Youssef Essid, Adam Youssef--Muzzi — **PO** : enseignant présent
+- **Absents** : aucun
 - **Animateur** : Younes Ben Dhiab — **Rédacteur du CR** : Younes Ben Dhiab
 
 ## 1. Ordre du jour

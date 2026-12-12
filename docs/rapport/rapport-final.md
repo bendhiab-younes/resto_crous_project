@@ -292,21 +292,21 @@ et en plaçant S-21 et S-22 (`Could`) en variable d'ajustement.
 ### Budget et coûts
 
 Le TP ne fixe pas de budget en euros. Pour donner un ordre de grandeur, le temps de l'équipe est
-valorisé au taux d'un développeur junior, **35 € de l'heure (hypothèse)**.
+valorisé au SMIC horaire brut de 2026, **12,02 € de l'heure (hypothèse)**.
 
 | Poste | Base | Montant |
 | --- | --- | ---: |
-| Développement et gestion de projet en séance | 6 séances × 3 h × 4 personnes = 72 h | 2 520 € |
-| Présentation finale | 1 séance × 3 h × 4 personnes = 12 h | 420 € |
+| Développement et gestion de projet en séance | 6 séances × 3 h × 4 personnes = 72 h | 865,44 € |
+| Présentation finale du 17/12 et sa préparation | non comptées | non chiffré |
 | Travail hors séance | non suivi | non chiffré |
 | Suivi et code : GitHub (dépôt, Issues, Projects, rulesets) | offre gratuite | 0 € |
 | Notion | abandonné le 06/11, devenu payant | 0 € |
 | Assistants de code : GitHub Copilot (GitHub Student Developer Pack) et OpenCode | offre étudiante, outil open source | 0 € |
 | Stack : Python, FastAPI, SQLAlchemy, SQLite, Jinja2, pytest, reportlab | logiciels libres | 0 € |
 | Hébergement | application exécutée en local | 0 € |
-| **Total** | 84 h en séance | **2 940 €** |
+| **Total** | 72 h en séance | **865,44 €** |
 
-Les 68 points livrés reviennent à environ 37 € par point sur les 72 h de séance de développement.
+Les 68 points livrés reviennent à environ 12,70 € par point (865,44 € pour 68 points).
 Le coût réel est plus élevé : les heures hors séance, non suivies, n'y figurent pas. Le choix
 d'outils gratuits est délibéré ; il a été mis à l'épreuve quand Notion est devenu payant.
 
