@@ -3,7 +3,7 @@
 - **Objectif du sprint** : un chef crée une recette et la propose, l'intendant la valide ou la refuse
   selon le stock.
 - **Scrum Master du sprint** : Younes Ben Dhiab
-- **Capacité** : 4 × 3 h = **12 h**, plus les heures hors séance *(à renseigner)*
+- **Capacité** : 4 × 3 h = **12 h**, plus les heures hors séance (non suivies)
 - **Engagement** : 24 points
 
 ## 1. Stories engagées
@@ -22,7 +22,7 @@
 S-05, S-06 et S-08, prévues au sprint 3, ont été avancées au planning du 09/11 : S-03 était déjà
 livrée et il restait peu de travail sur le contenu prévu. S-17 (export PDF d'une recette, 3 pts) et
 S-18 (coût et allergènes pendant la validation, 2 pts) ont été livrées en plus, sans être
-engagées : elles seront présentées au PO avec le sprint 3.
+engagées : elles ont été présentées au PO avec le sprint 3 et validées le 10/12/2026.
 
 ## 2. Tâches
 
@@ -42,7 +42,7 @@ engagées : elles seront présentées au PO avec le sprint 3.
 | T-30 | S-07 | Adam Youssef--Muzzi | à estimer | | fait |
 | T-31 | S-08 | Adam Youssef--Muzzi | à estimer | | fait |
 
-**Total estimé : *à renseigner* — Total réel : *à renseigner* — Écart : *à renseigner***
+**Total estimé : non estimé (T-23 à T-31) — Total réel : non suivi — Écart : non mesurable**
 
 Les tâches T-23 à T-31 ont été créées sans estimation en heures (« à fixer en équipe »).
 
@@ -67,22 +67,33 @@ Résultats détaillés : `docs/tests/sprint-2.md`.
 | Indicateur | Planifié | Réalisé |
 | --- | --- | --- |
 | Points | 24 | 24 |
-| Heures | *à renseigner* | *à renseigner* |
+| Heures | non estimé | non suivi |
 | Stories terminées | 6 | 6 |
 
-Explication des écarts : *à renseigner*
+Explication des écarts : les 24 points engagés sont livrés, plus 5 points hors engagement (S-17 et
+S-18), parce que S-03 était terminée avant le planning et que les tâches en avance du sprint 1 (T-23,
+T-24) étaient prêtes. Sans estimation en heures ni heures réelles, l'écart en heures n'est pas
+mesurable.
 
 ## 6. Rétrospective
 
+*Brouillon rédigé le 12/12/2026 à partir de l'historique du dépôt (PR, CR, rapports de tests), à valider par l'équipe.*
+
 | Ce qui a bien marché | Ce qui a posé problème |
 | --- | --- |
-| | |
+| 24 points sur 24, plus S-17 et S-18 livrées en avance | Tâches T-23 à T-31 créées sans estimation en heures |
+| Quatre personnes en parallèle sur des branches indépendantes grâce aux contrats des issues | Un envoi direct sur `dev`, sans PR |
+| S-01 à S-08 validées par le PO le 09/11, sans changement demandé | Quatre comportements sans critère écrit (B-01 à B-04), trouvés tard par les tests |
+| 158 tests, tous passants | Un mois sans séance entre le 09/11 et le 10/12, donc sans retour du PO |
+| | T-16 incomplète, reportée au sprint 3 |
 
 **Actions pour le sprint suivant** (concrètes et vérifiables) :
 
 | # | Action | Responsable | Vérifié au sprint suivant |
 | --- | --- | --- | --- |
-| 1 | | | ☐ |
+| 1 | Protéger `dev` par un ruleset : seul le Scrum Master la met à jour | Younes Ben Dhiab | ☑ |
+| 2 | Préparer les issues du sprint 3 (contrat, `Blocked by`) avant la séance | Younes Ben Dhiab | ☑ (09/12) |
+| 3 | Poser au PO les questions ouvertes du 09/11 | Younes Ben Dhiab | ☐ (non tranchées) |
 
 ## 7. Report au sprint suivant
 

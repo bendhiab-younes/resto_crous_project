@@ -20,7 +20,7 @@ sprints suivants mesurables.
 | T-03 | Definition of Done + répartition des rôles | Process | Younes Ben Dhiab | 1 | | fait |
 | T-04 | Structurer le board GitHub Projects et donner l'accès au PO | Setup | Aziz Mdallel | 1.5 | | fait |
 
-**Total estimé : 5 h — Total réel : <Y> h**
+**Total estimé : 5 h — Total réel : non suivi** (heures réelles jamais saisies, voir le rapport final)
 
 ### Détail de T-01
 
@@ -54,7 +54,7 @@ MoSCoW) pour **validation des priorités par le PO** — c'est lui qui décide d
 | Indicateur | Planifié | Réalisé |
 | --- | --- | --- |
 | Points | 0 | 0 |
-| Heures | 5 | <Y> |
+| Heures | 5 | non suivi (3 séances de 3 h × 4 en séance) |
 | Tâches terminées | 4 | 4 |
 
 ## 6. Rétrospective

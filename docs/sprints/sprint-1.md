@@ -3,7 +3,7 @@
 - **Objectif du sprint** : un utilisateur peut se connecter et saisir des ingrédients. C'est la base
   de tout le reste du produit.
 - **Scrum Master du sprint** : Younes Ben Dhiab
-- **Capacité** : 4 × 3 h = **12 h**, plus les heures hors séance avant le 09/11 *(à renseigner)*
+- **Capacité** : 4 × 3 h = **12 h**, plus les heures hors séance avant le 09/11 (non suivies)
 - **Engagement** : 10 points
 
 ## 1. Stories engagées
@@ -50,7 +50,7 @@ temps disponible, et S-03 dépend de S-02.
 | T-23 | Calculs de recette (coût, nutrition, allergènes) | Dev | S-04 | Youssef Essid | à estimer | | fait |
 | T-24 | Export PDF de la recette | Dev | S-17 | Aziz Mdallel | à estimer | | à faire |
 
-**Total estimé : 8.5 h, plus T-23 et T-24 à estimer — Total réel : <Y> h**
+**Total estimé : 8.5 h, plus T-23 et T-24 à estimer — Total réel : non suivi**
 
 **Répartition modifiée le 08/11.** Younes prend le code du chemin critique (S-01, S-02, puis S-03).
 Les autres reçoivent des tâches indépendantes, chacune sur sa branche : Adam les pages (T-09, T-12,
@@ -91,32 +91,29 @@ Résultats détaillés : `docs/tests/sprint-1.md`.
 | Indicateur | Planifié | Réalisé |
 | --- | --- | --- |
 | Points | 10 | 10 |
-| Heures | 8.5 | |
+| Heures | 8.5 | non suivi |
 | Stories terminées | 2 | 2 |
 
-Explication des écarts : …
+Explication des écarts : aucun écart en points. L'engagement initial (12,5 h pour 12 h de capacité)
+a été réduit au planning en sortant S-03 du sprint. Les heures réelles n'ont pas été saisies : l'écart
+en heures n'est pas mesurable.
 
 ## 7. Rétrospective
 
+*Brouillon rédigé le 12/12/2026 à partir de l'historique du dépôt (PR, CR, rapports de tests), à valider par l'équipe.*
+
 | Ce qui a bien marché | Ce qui a posé problème |
 | --- | --- |
-| | |
+| S-01 et S-02 livrées et validées par le PO le 09/11 (10 points sur 10) | Engagement initial supérieur à la capacité (12,5 h pour 12 h) |
+| Contrats écrits dans les issues : les pages (T-09, T-12) et les tâches en avance (T-23, T-24) avancent en parallèle | Contrat de T-12 incomplet, trouvé par les tests (B-01 du sprint 1) |
+| 39 tests écrits avec le code, tous passants | Heures réelles non saisies sur le board |
 
 **Actions pour le sprint 2** :
 
 | # | Action | Responsable | Vérifié au sprint 2 |
 | --- | --- | --- | --- |
-| 1 | | | ☐ |
-
-**Vérification des actions du sprint 0** :
-
-| Action du sprint 0 | Faite ? |
-| --- | --- |
-| Capacité renseignée pour les sprints 1 à 5 | ☑ |
-| Stack actée dans l'ADR 0001 | ☑ |
-| Toutes les tâches du sprint ont un responsable | ☑ |
-| Protection de `main` activée | ☑ |
-| Accès enseignant vérifié (dépôt + board) | ☑ |
+| 1 | Écrire dans chaque issue les variables d'erreur et de saisie attendues, pas seulement les champs | Younes Ben Dhiab | ☑ |
+| 2 | Saisir les heures réelles sur le board à la fin de chaque tâche | chacun | ☐ |
 
 ## 8. Report au sprint suivant
 
