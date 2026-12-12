@@ -119,7 +119,7 @@ d'une séance de présentation ([`docs/sprints/README.md`](../sprints/README.md)
 
 | Sprint | Séance | Objectif | Points engagés |
 | --- | --- | --- | ---: |
-| 0 | 17/09 → 06/11 | Cadrage : dépôt, stack, outils de suivi, règles d'équipe | 0 |
+| 0 | 17/09, 05/10, 13/10 | Cadrage : dépôt, stack, outils de suivi, règles d'équipe | 0 |
 | 1 | 06/11 | Connexion et ingrédients (S-01, S-02) | 10 |
 | 2 | 09/11 | Recettes, rôles, stock et validation (S-03 à S-08) | 24 |
 | 3 | 10/12 | Menus, notifications et livrables finaux (S-09 à S-16, S-19, S-20) | 29 |

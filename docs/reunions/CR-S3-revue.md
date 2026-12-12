@@ -37,7 +37,7 @@ Aucune remarque particulière, aucune nouvelle demande.
 
 | # | Décision | Qui décide | Impact |
 | --- | --- | --- | --- |
-| 1 | S-09 à S-20 terminées : vélocité du sprint 3 de 29 points | PO | backlog, suivi quantitatif |
+| 1 | S-09 à S-16, S-19 et S-20 terminées : vélocité du sprint 3 de 29 points ; S-17 et S-18 acceptées | PO | backlog, suivi quantitatif |
 | 2 | S-21 et S-22 (`Could`) restent au backlog, présentées comme perspectives | équipe | périmètre |
 | 3 | B-01 à B-03 acceptées en l'état, comportement actuel conservé | équipe | rapport de tests, perspectives |
 
