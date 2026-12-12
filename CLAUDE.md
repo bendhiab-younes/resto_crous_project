@@ -8,8 +8,8 @@ Projet de TP (Processus du développement logiciel) conduit en Scrum : une séan
 sprint, l'enseignant est le client / Product Owner. Le produit est un gestionnaire de menus et de
 recettes pour un restaurant universitaire.
 
-Le squelette de l'application (T-22) et le code de S-01, S-02 et S-03 sont en place, avec des pages
-provisoires que T-09, T-12 et T-15 remplacent. L'évaluation récompense la conduite du projet plus que la technique (voir
+Le développement est terminé : S-01 à S-20 sont sur `main` et validées par le PO, S-21 et S-22
+(`Could`) restent au backlog. Il reste la présentation du 17/12/2026. L'évaluation récompense la conduite du projet plus que la technique (voir
 `docs/rapport/plan-du-rapport.md`) : la documentation de suivi est un livrable noté, au même titre
 que le code.
 
