@@ -1,10 +1,10 @@
 # CR — Revue des sprints 1 et 2 — Sprint 2 — 09/11/2026
 
 - **Type** : présentation rapide de l'avancement au PO
-- **Date et durée** : 09/11/2026, <durée>
-- **Présents** : <noms> — **PO** : enseignant présent
-- **Absents** : <noms>
-- **Animateur** : Younes Ben Dhiab — **Rédacteur du CR** : <nom>
+- **Date et durée** : 09/11/2026, 3 h (14:30–17:30)
+- **Présents** : Younes Ben Dhiab, Aziz Mdallel, Youssef Essid, Adam Youssef--Muzzi — **PO** : enseignant présent
+- **Absents** : aucun
+- **Animateur** : Younes Ben Dhiab — **Rédacteur du CR** : Younes Ben Dhiab
 
 ## 1. Ordre du jour
 
