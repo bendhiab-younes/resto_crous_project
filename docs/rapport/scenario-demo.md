@@ -3,7 +3,7 @@
 Démo de bout en bout pour la présentation du 14/12/2026, 4 minutes sur les 10 de la présentation.
 L'étape 7 est sautée si le temps manque. Répartition : Adam Youssef--Muzzi (étapes 1 à 4), Youssef
 Essid (5 et 6), Younes Ben Dhiab (8, 9 et 12), Aziz Mdallel (10 et 11). Les 12 étapes ont été
-vérifiées sur l'application le 10/12/2026 ; la répétition en équipe reste à faire.
+vérifiées sur l'application le 10/12 et rejouées le 13/12/2026 (résultats dans `docs/tests/sprint-3.md`) ; la répétition en équipe reste à faire.
 
 ## Préparation
 
