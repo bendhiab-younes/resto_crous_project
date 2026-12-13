@@ -198,7 +198,7 @@ contournement nécessaire · **mineure** : gêne sans conséquence fonctionnelle
 
 | Étape du scénario | Attendu | Observé | OK |
 | --- | --- | --- | --- |
-| Présentation rapide du 09/11 : S-01 à S-08 montrées au PO, sans scénario pas à pas | Stories acceptées | Validées sans changement demandé (`docs/reunions/CR-S2-revue.md`) | ☑ |
+| Présentation rapide du 09/11 : S-01 à S-08 montrées au PO, sans scénario pas à pas | Stories acceptées | Validées (`docs/reunions/CR-S2-revue.md`) | ☑ |
 
 ## 5. Ce qui n'est pas testé (dette de test assumée)
 

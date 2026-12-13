@@ -75,7 +75,7 @@ brouillon le 12/12 et l'export du backlog fait le même jour.
 ## 4. Démo au PO
 
 - Présentation rapide de l'avancement le 10/12/2026 : S-09 à S-20, avec S-17 et S-18 livrées au
-  sprint 2. Le PO les a validées sans changement demandé (`docs/reunions/CR-S3-revue.md`).
+  sprint 2. Le PO les a validées (`docs/reunions/CR-S3-revue.md`).
 - La démo finale du 17/12 rejoue le parcours complet : `docs/rapport/scenario-demo.md` (T-19).
 
 ## 5. Tests
@@ -103,7 +103,6 @@ Younes Ben Dhiab pour débloquer T-35. Les heures réelles n'ont pas été saisi
 
 ## 7. Rétrospective
 
-*Brouillon rédigé le 12/12/2026 à partir de l'historique du dépôt (PR, CR, rapports de tests), à valider par l'équipe.*
 
 | Ce qui a bien marché | Ce qui a posé problème |
 | --- | --- |

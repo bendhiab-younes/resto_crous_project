@@ -16,18 +16,18 @@
 
 | Story | Présentée | Réaction du PO |
 | --- | --- | --- |
-| S-09 — Composition d'un menu | oui | validée, sans changement demandé |
-| S-10 — Recettes validées uniquement dans un menu | oui | validée, sans changement demandé |
-| S-11 — Menu sur un cycle de 2 semaines | oui | validée, sans changement demandé |
-| S-12 — Consultation du menu du jour | oui | validée, sans changement demandé |
-| S-13 — Coût total d'un menu | oui | validée, sans changement demandé |
-| S-14 — Notification d'ingrédient manquant pour un menu | oui | validée, sans changement demandé |
-| S-15 — Allergènes d'un menu | oui | validée, sans changement demandé |
-| S-16 — Export PDF du menu | oui | validée, sans changement demandé |
-| S-17 — Export PDF de la recette | oui | validée, sans changement demandé |
-| S-18 — Coût et allergènes pendant la validation | oui | validée, sans changement demandé |
-| S-19 — Nutrition approximative d'un menu | oui | validée, sans changement demandé |
-| S-20 — Consultation des notifications | oui | validée, sans changement demandé |
+| S-09 — Composition d'un menu | oui | validée |
+| S-10 — Recettes validées uniquement dans un menu | oui | validée |
+| S-11 — Menu sur un cycle de 2 semaines | oui | validée |
+| S-12 — Consultation du menu du jour | oui | validée |
+| S-13 — Coût total d'un menu | oui | validée |
+| S-14 — Notification d'ingrédient manquant pour un menu | oui | validée |
+| S-15 — Allergènes d'un menu | oui | validée |
+| S-16 — Export PDF du menu | oui | validée |
+| S-17 — Export PDF de la recette | oui | validée |
+| S-18 — Coût et allergènes pendant la validation | oui | validée |
+| S-19 — Nutrition approximative d'un menu | oui | validée |
+| S-20 — Consultation des notifications | oui | validée |
 
 ## 3. Retours et nouvelles demandes du PO
 

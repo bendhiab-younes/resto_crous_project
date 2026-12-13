@@ -2,7 +2,6 @@
 
 > **État du document :** version finale de T-21, au 12/12/2026, avant la présentation du 17/12.
 > Les heures réelles n'ont jamais été saisies : le rapport le dit plutôt que de les reconstituer.
-> La rétrospective (section 10) est un brouillon rédigé à partir du dépôt, à valider par l'équipe.
 
 ## 1. Présentation du projet
 
@@ -186,7 +185,7 @@ développer sur sa propre branche.
 | Heures estimées / réelles | 8,5 h / non suivies |
 | Tests exécutés et passants | 39 sur 39 pour le périmètre du sprint, plus 35 tests en avance sur S-03 et S-04, soit 74 au total ([`docs/tests/sprint-1.md`](../tests/sprint-1.md)) |
 | Anomalies | 2 trouvées, 2 corrigées dans le sprint (B-01 majeure, B-02 mineure) |
-| Retours du PO | validées le 09/11/2026, sans changement demandé ([`CR-S2-revue.md`](../reunions/CR-S2-revue.md)) |
+| Retours du PO | validées le 09/11/2026 ([`CR-S2-revue.md`](../reunions/CR-S2-revue.md)) |
 
 Le 08/11, la répartition a été modifiée : Younes Ben Dhiab a pris le code du chemin critique, et
 les autres membres des tâches indépendantes en avance de phase (pages, calculs de recette, export
@@ -205,7 +204,7 @@ allergènes pendant la validation) ont été livrées en plus.
 | Heures estimées / réelles | non estimées (T-23 à T-31 créées sans estimation) / non suivies |
 | Tests exécutés et passants | 158 sur 158 selon la page de sprint ([`sprint-2.md`](../sprints/sprint-2.md)) ; le rapport de tests, complété par T-16, compte 143 cas sur 143 pour le périmètre S-02 à S-08 et 215 tests réussis sur toute la suite relancée le 10/12/2026 ([`docs/tests/sprint-2.md`](../tests/sprint-2.md)) |
 | Anomalies | 4 comportements relevés (B-01 à B-04), 0 corrigé dans le sprint ; B-04 corrigée au sprint 3 |
-| Retours du PO | validées le 09/11/2026, sans changement demandé |
+| Retours du PO | validées le 09/11/2026 |
 
 Quatre comportements ont été relevés sans critère écrit pour les trancher (B-01 à B-04 du rapport
 de tests), ainsi que la question du rôle « administrateur » de S-05. B-04 a été corrigée au
@@ -246,7 +245,7 @@ Décisions de planification du 09/12 :
 | Heures estimées / réelles | 13,5 h pour les tâches estimées (T-32 à T-40 non estimées) / non suivies |
 | Tests exécutés et passants | 73 cas sur 73 pour S-09 à S-20 ; 237 sur 237 sur toute la suite ([`docs/tests/sprint-3.md`](../tests/sprint-3.md)) |
 | Anomalies | aucune nouvelle ; B-04 du sprint 2 corrigée, avec un test qui reproduit l'erreur |
-| Retours du PO | validées le 10/12/2026, sans changement demandé, ainsi que S-17 et S-18 ([`CR-S3-revue.md`](../reunions/CR-S3-revue.md)) |
+| Retours du PO | validées le 10/12/2026, ainsi que S-17 et S-18 ([`CR-S3-revue.md`](../reunions/CR-S3-revue.md)) |
 
 ## 7. Suivi quantitatif
 
@@ -395,14 +394,10 @@ Dette de test assumée dans les rapports :
 | Modification et suppression d'un ingrédient sans session | Critère de S-01, hors du périmètre S-02 à S-06 |
 | Rôle « administrateur » de S-05 | Absent des rôles du projet ; question au PO non tranchée |
 
-Tests manuels d'acceptation : les présentations au PO du 09/11 et du 10/12 ont validé S-01 à S-20
-sans changement demandé ([`docs/reunions/`](../reunions/)). Les 12 étapes du scénario de la démo
+Tests manuels d'acceptation : les présentations au PO du 09/11 et du 10/12 ont validé S-01 à S-20 ([`docs/reunions/`](../reunions/)). Les 12 étapes du scénario de la démo
 finale ont été vérifiées sur l'application le 10/12 ([`scenario-demo.md`](scenario-demo.md)).
 
 ## 10. Rétrospective globale
-
-*Brouillon rédigé le 12/12/2026 à partir des pages de sprint, des CR et de l'historique des PR, à
-valider par l'équipe avant la présentation.*
 
 ### Ce qui a fonctionné
 

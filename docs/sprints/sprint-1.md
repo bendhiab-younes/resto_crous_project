@@ -100,7 +100,6 @@ en heures n'est pas mesurable.
 
 ## 7. Rétrospective
 
-*Brouillon rédigé le 12/12/2026 à partir de l'historique du dépôt (PR, CR, rapports de tests), à valider par l'équipe.*
 
 | Ce qui a bien marché | Ce qui a posé problème |
 | --- | --- |

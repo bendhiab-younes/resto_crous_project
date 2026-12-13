@@ -77,13 +77,12 @@ mesurable.
 
 ## 6. Rétrospective
 
-*Brouillon rédigé le 12/12/2026 à partir de l'historique du dépôt (PR, CR, rapports de tests), à valider par l'équipe.*
 
 | Ce qui a bien marché | Ce qui a posé problème |
 | --- | --- |
 | 24 points sur 24, plus S-17 et S-18 livrées en avance | Tâches T-23 à T-31 créées sans estimation en heures |
 | Quatre personnes en parallèle sur des branches indépendantes grâce aux contrats des issues | Un envoi direct sur `dev`, sans PR |
-| S-01 à S-08 validées par le PO le 09/11, sans changement demandé | Quatre comportements sans critère écrit (B-01 à B-04), trouvés tard par les tests |
+| S-01 à S-08 validées par le PO le 09/11 | Quatre comportements sans critère écrit (B-01 à B-04), trouvés tard par les tests |
 | 158 tests, tous passants | Un mois sans séance entre le 09/11 et le 10/12, donc sans retour du PO |
 | | T-16 incomplète, reportée au sprint 3 |
 

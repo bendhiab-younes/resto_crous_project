@@ -41,14 +41,14 @@ n'est pas ici (ou exporté ici depuis le board GitHub Projects) n'existe pas pou
 | Rendu attendu | Où il se trouve | État |
 | --- | --- | --- |
 | Code + git + documentation | dépôt, `CONTRIBUTING.md`, `docs/` | fait : S-01 à S-20 sur `main`, 237 tests |
-| Rapport | `docs/rapport/rapport-final.md` | fait, rétrospective à valider par l'équipe |
+| Rapport | `docs/rapport/rapport-final.md` | fait |
 | Modélisation UML ou Gantt | `docs/uml/`, `docs/planning-gantt.md` | fait, à jour des menus et notifications (T-40) |
 | Rapports de tests | `docs/tests/` | fait : sprints 1, 2 et 3 |
 | Comptes rendus de réunions | `docs/reunions/` | fait : cadrage, 06/11, 09/11, 10/12 |
 | Définition des sprints et estimations | `docs/sprints/`, `docs/backlog/` | fait, backlog exporté le 12/12 ; heures réelles non suivies |
-| Rétrospective du projet | rétros de sprint + section 10 du rapport | brouillon, à valider par l'équipe |
+| Rétrospective du projet | rétros de sprint + section 10 du rapport | fait : rétros de sprint 1 à 3 et section 10 |
 | Démo | `docs/rapport/scenario-demo.md` (T-19) | fait, vérifié le 10/12 ; à répéter avant le 17/12 |
-| Présentation | `docs/rapport/presentation-finale.pdf` (T-20) | à exporter des slides |
+| Présentation | `docs/rapport/presentation-finale.pdf` (T-20) | fait, exporté des slides |
 
 ## Conventions d'écriture
 
