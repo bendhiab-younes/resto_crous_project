@@ -2,12 +2,12 @@
 
 - **Objectif du sprint** : l'intendant compose les menus d'un cycle de 2 semaines à partir des
   recettes validées, les usagers consultent le menu du jour, et tous les livrables du projet sont
-  prêts pour la présentation du 17/12.
+  prêts pour la présentation du 14/12.
 - **Scrum Master du sprint** : Younes Ben Dhiab
 - **Capacité** : 4 × 3 h = **12 h**, plus les heures hors séance du 09/12 (non suivies)
 - **Engagement** : 29 points
 
-C'est la dernière séance de travail : la séance du 17/12 est réservée à la présentation finale. Le
+C'est la dernière séance de travail : la séance du 14/12 est réservée à la présentation finale. Le
 code, les documents de suivi, le rapport, la démo et la présentation sont donc terminés le 10/12.
 Le travail de préparation du 09/12 au soir (T-32 et brouillons des livrables) compte dans ce sprint.
 
@@ -76,7 +76,7 @@ brouillon le 12/12 et l'export du backlog fait le même jour.
 
 - Présentation rapide de l'avancement le 10/12/2026 : S-09 à S-20, avec S-17 et S-18 livrées au
   sprint 2. Le PO les a validées (`docs/reunions/CR-S3-revue.md`).
-- La démo finale du 17/12 rejoue le parcours complet : `docs/rapport/scenario-demo.md` (T-19).
+- La démo finale du 14/12 rejoue le parcours complet : `docs/rapport/scenario-demo.md` (T-19).
 
 ## 5. Tests
 
@@ -116,7 +116,7 @@ Younes Ben Dhiab pour débloquer T-35. Les heures réelles n'ont pas été saisi
 
 | Décision | Choix | Pourquoi |
 | --- | --- | --- |
-| Dernier sprint | Tout le reste du backlog `Must` et `Should` en un sprint | La séance du 17/12 est réservée à la présentation |
+| Dernier sprint | Tout le reste du backlog `Must` et `Should` en un sprint | La séance du 14/12 est réservée à la présentation |
 | Cycle de 2 semaines | Un menu par jour, `semaine_cycle` déduite de la parité de la semaine ISO | Suit le diagramme de classes (`jour`, `semaineCycle`) sans saisie supplémentaire |
 | Nutrition d'un menu (S-19) | Moyenne des valeurs pour 100 g des 5 recettes | La story demande une valeur approximative |
 | Questions ouvertes au PO | Comportement actuel conservé | Pas de réponse lors des réunions du 09/11 et du 10/12 (`docs/reunions/`) |

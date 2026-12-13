@@ -1,6 +1,6 @@
 # Rapport final — Gestionnaire de menus et de recettes
 
-> **État du document :** version finale de T-21, au 12/12/2026, avant la présentation du 17/12.
+> **État du document :** version finale de T-21, au 12/12/2026, avant la présentation du 14/12.
 > Les heures réelles n'ont jamais été saisies : le rapport le dit plutôt que de les reconstituer.
 
 ## 1. Présentation du projet
@@ -122,7 +122,7 @@ d'une séance de présentation ([`docs/sprints/README.md`](../sprints/README.md)
 | 1 | 06/11 | Connexion et ingrédients (S-01, S-02) | 10 |
 | 2 | 09/11 | Recettes, rôles, stock et validation (S-03 à S-08) | 24 |
 | 3 | 10/12 | Menus, notifications et livrables finaux (S-09 à S-16, S-19, S-20) | 29 |
-| 4 | 17/12 | Présentation finale | 0 |
+| 4 | 14/12 | Présentation finale | 0 |
 
 La capacité est calculée par la formule de [`docs/sprints/README.md`](../sprints/README.md) :
 nombre de membres présents × (durée de la séance + heures hors séance).
@@ -130,7 +130,7 @@ nombre de membres présents × (durée de la séance + heures hors séance).
 | Élément | Valeur |
 | --- | --- |
 | Capacité totale réellement disponible | 6 séances de 3 h à 4 personnes, soit 72 h en séance : 36 h au sprint 0 (3 séances), 12 h à chacun des sprints 1 à 3. Les heures hors séance n'ont pas été suivies |
-| Date réelle de fin | Développement terminé le 10/12/2026 comme prévu (dernier merge : PR #100), présentation le 17/12/2026 |
+| Date réelle de fin | Développement terminé le 10/12/2026 comme prévu (dernier merge : PR #100), présentation le 14/12/2026 |
 | Vélocité par sprint | Sprint 1 : 10 points. Sprint 2 : 24 points, plus 5 hors engagement. Sprint 3 : 29 points |
 | Écart entre planning prévu et planning réel | Voir ci-dessous |
 
@@ -143,7 +143,7 @@ nombre de membres présents × (durée de la séance + heures hors séance).
   09/11 en avançant S-05, S-06 et S-08 ; S-17 et S-18 ont été livrées en plus, sans être engagées
   ([`sprint-2.md`](../sprints/sprint-2.md)). T-16 a été replanifiée au sprint 3.
 - **Sprint 3** : décision du 09/12 de placer tout le reste du backlog `Must` et `Should` dans un
-  seul sprint, la séance du 17/12 étant réservée à la présentation. En cas de manque de temps, S-20
+  seul sprint, la séance du 14/12 étant réservée à la présentation. En cas de manque de temps, S-20
   puis S-14 passent dans les perspectives ; S-21 et S-22 (`Could`) restent au backlog
   ([`sprint-3.md`](../sprints/sprint-3.md)).
 - **Sprint 3** réalisé : les 29 points engagés sont livrés le 10/12, le repli prévu n'a pas servi.
@@ -213,7 +213,7 @@ replanifiée au sprint 3.
 
 ### Sprint 3 — Menus, notifications et livrables finaux
 
-Dernier sprint de développement, le 10/12/2026 : la séance du 17/12 est réservée à la présentation.
+Dernier sprint de développement, le 10/12/2026 : la séance du 14/12 est réservée à la présentation.
 L'objectif est que l'intendant compose les menus d'un cycle de deux semaines à partir des recettes
 validées, que les usagers consultent le menu du jour et que tous les livrables soient prêts
 ([`docs/sprints/sprint-3.md`](../sprints/sprint-3.md)).
@@ -262,7 +262,7 @@ Les valeurs réalisées viennent du board et des pages de sprint.
 | **Total** | **63** | **68** | — | — | — |
 
 Le sprint 2 était prévu à 13 points au planning du 06/11 ; l'équipe l'a porté à 24 points au
-planning du 09/11. Le sprint 4 (17/12) est réservé à la présentation finale.
+planning du 09/11. Le sprint 4 (14/12) est réservé à la présentation finale.
 
 Les sprints 1 à 3 engagent 63 points au total. S-17 (3 points) et S-18 (2 points), livrées au
 sprint 2 sans y être engagées, ne figurent dans l'engagement d'aucun sprint ; S-21 et S-22
@@ -296,7 +296,7 @@ valorisé au SMIC horaire brut de 2026, **12,02 € de l'heure (hypothèse)**.
 | Poste | Base | Montant |
 | --- | --- | ---: |
 | Développement et gestion de projet en séance | 6 séances × 3 h × 4 personnes = 72 h | 865,44 € |
-| Présentation finale du 17/12 et sa préparation | non comptées | non chiffré |
+| Présentation finale du 14/12 et sa préparation | non comptées | non chiffré |
 | Travail hors séance | non suivi | non chiffré |
 | Suivi et code : GitHub (dépôt, Issues, Projects, rulesets) | offre gratuite | 0 € |
 | Notion | abandonné le 06/11, devenu payant | 0 € |

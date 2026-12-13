@@ -12,7 +12,7 @@ Les séances du 17/09, du 05/10 et du 13/10 sont passées sans livrable concret.
 pas : ce retard est un écart à expliquer dans le rapport et la rétrospective.
 
 Il reste 4 séances, dont la dernière pour clôturer. **Tout le backlog est conservé (68 points)** et
-la date de travail retenue est le 17/12, même si le rendu final tombe plus tard. Les stories sont
+la date de travail retenue est le 14/12, même si le rendu final tombe plus tard. Les stories sont
 traitées dans cet ordre, pour avoir au plus tôt le parcours complet ingrédient → recette →
 validation → menu du jour :
 
@@ -23,7 +23,7 @@ validation → menu du jour :
 | 3 | 10/12 | Démo au PO, puis S-06, S-08, S-09, S-10, S-12 | 16 |
 | À placer | selon la vélocité | `Must` : S-05, S-11, S-13 à S-16 | 18 |
 | À placer | selon la vélocité | `Should` : S-17 à S-20 | 11 |
-| 4 | 17/12 | Démo finale, présentation, rendu | 0 |
+| 4 | 14/12 | Démo finale, présentation, rendu | 0 |
 
 **Le risque est assumé.** Le sprint 1 d'origine donne environ 0,7 h par point, soit environ 41 h
 pour les 58 points restant après le 06/11. Les séances du 09/11 et du 10/12 offrent environ 2 h
@@ -143,8 +143,8 @@ Younes est le seul à approuver, et il code aussi : il peut bloquer l'équipe su
 | Rapports de tests | `docs/tests/` | Youssef | template seulement |
 | Rétrospective | pages de sprint, puis rapport | Younes | à chaque sprint |
 | Rapport final (T-21) | `docs/rapport/` | Adam | plan seulement |
-| Scénario de démo (T-19) | `docs/rapport/` | à affecter | avant le 17/12 |
-| Présentation finale (T-20, 25 % de la note) | slides | à affecter | avant le 17/12 |
+| Scénario de démo (T-19) | `docs/rapport/` | à affecter | avant le 14/12 |
+| Présentation finale (T-20, 25 % de la note) | slides | à affecter | avant le 14/12 |
 
 Le rapport s'écrit au fil du projet. L'évaluation récompense surtout la conduite du projet : il
 faut y montrer les écarts, dont le démarrage tardif, et ce que l'équipe en a fait.

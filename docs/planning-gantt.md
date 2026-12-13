@@ -1,7 +1,7 @@
 # Planning prévisionnel (Gantt)
 
 Planning recalé le 06/11/2026 sur le calendrier réel des séances de 3 h : 17/09, 05/10, 13/10,
-06/11, 09/11, 10/12 et 17/12. Le premier planning supposait une séance par semaine à partir du
+06/11, 09/11, 10/12 et 14/12. Le premier planning supposait une séance par semaine à partir du
 06/10 ; il reste dans l'historique git. L'écart entre les deux alimentera la rétrospective finale.
 
 Un sprint = une séance de TP, et le travail hors séance décidé par l'équipe compte dans le sprint
@@ -45,7 +45,7 @@ gantt
 
 Les stories « à placer » (S-05, S-11, S-13 à S-20 : 29 points) n'ont pas de date : elles entrent
 dans un sprint dès que la vélocité le permet, `Must` avant `Should`. Les sprints 3 et 4 se
-recouvrent entre le 10/12 et le 17/12 : la séance du 10/12 est la dernière avant la clôture.
+recouvrent entre le 10/12 et le 14/12 : la séance du 10/12 est la dernière avant la clôture.
 
 ## Chemin critique
 

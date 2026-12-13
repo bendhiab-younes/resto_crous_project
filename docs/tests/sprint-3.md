@@ -17,7 +17,7 @@
 
 Une fonction de test à plusieurs variantes compte pour une ligne dans le tableau, et pour autant de cas que de variantes dans ce total.
 
-Verdict : *les tests automatisés de S-09 à S-20 sont tous réussis ; la validation du périmètre reste à prononcer après la démo au PO du 17/12.*
+Verdict : *les tests automatisés de S-09 à S-20 sont tous réussis ; la validation du périmètre reste à prononcer après la démo au PO du 14/12.*
 
 ## 2. Cas de test
 
@@ -140,7 +140,7 @@ contournement nécessaire · **mineure** : gêne sans conséquence fonctionnelle
 
 | Étape du scénario | Attendu | Observé | OK |
 | --- | --- | --- | --- |
-| *à renseigner pendant la démo du 17/12* | | | ☐ |
+| *à renseigner pendant la démo du 14/12* | | | ☐ |
 
 ## 5. Ce qui n'est pas testé (dette de test assumée)
 

@@ -10,7 +10,7 @@
 
 1. Avancement : vélocité des sprints 1 à 3, état des tests.
 2. Démo des stories du sprint 3, et de S-17 et S-18 livrées au sprint 2.
-3. Ce qui reste avant la présentation du 17/12.
+3. Ce qui reste avant la présentation du 14/12.
 
 ## 2. Démo du sprint précédent
 
@@ -52,8 +52,8 @@ son comportement actuel ; elles figurent dans les perspectives du rapport final.
 | --- | --- | --- | --- | --- |
 | 1 | Finaliser le rapport final, les rétrospectives et la présentation | équipe | 16/12/2026 | en cours |
 | 2 | Exporter le backlog depuis le board | Younes Ben Dhiab | 12/12/2026 | fait |
-| 3 | Répéter la démo finale | équipe | 17/12/2026 | à faire |
+| 3 | Répéter la démo finale | équipe | 14/12/2026 | à faire |
 
 ## 7. Contenu du sprint suivant
 
-Aucun sprint de développement : la séance du 17/12 est réservée à la présentation finale.
+Aucun sprint de développement : la séance du 14/12 est réservée à la présentation finale.

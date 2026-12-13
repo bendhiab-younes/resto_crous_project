@@ -47,7 +47,7 @@ n'est pas ici (ou exporté ici depuis le board GitHub Projects) n'existe pas pou
 | Comptes rendus de réunions | `docs/reunions/` | fait : cadrage, 06/11, 09/11, 10/12 |
 | Définition des sprints et estimations | `docs/sprints/`, `docs/backlog/` | fait, backlog exporté le 12/12 ; heures réelles non suivies |
 | Rétrospective du projet | rétros de sprint + section 10 du rapport | fait : rétros de sprint 1 à 3 et section 10 |
-| Démo | `docs/rapport/scenario-demo.md` (T-19) | fait, vérifié le 10/12 ; à répéter avant le 17/12 |
+| Démo | `docs/rapport/scenario-demo.md` (T-19) | fait, vérifié le 10/12 ; à répéter avant le 14/12 |
 | Présentation | `docs/rapport/presentation-finale.pdf` (T-20) | fait, exporté des slides |
 
 ## Conventions d'écriture
