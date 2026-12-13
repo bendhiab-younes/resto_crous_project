@@ -1,8 +1,7 @@
 # Rapport final — Gestionnaire de menus et de recettes
 
-> **État du document :** brouillon évolutif de T-21.  
-> Le projet étant encore en cours, les informations non présentes dans le dépôt ou le board
-> restent explicitement marquées « à renseigner » plutôt que reconstituées.
+> **État du document :** version finale de T-21, au 12/12/2026, avant la présentation du 14/12.
+> Les heures réelles n'ont jamais été saisies : le rapport le dit plutôt que de les reconstituer.
 
 ## 1. Présentation du projet
 
@@ -30,6 +29,10 @@ Le projet est conduit avec Scrum adapté au contexte du TP : une séance corresp
 L'équipe utilise GitHub Issues et GitHub Projects pour le backlog, les statuts, les estimations et
 les affectations. Le dépôt GitHub constitue la référence du code et de la documentation.
 
+Notion, prévu au cadrage, est devenu payant : l'équipe est passée à GitHub Projects le 06/11, en
+une séance, sans perte de contenu (backlog repris en issues). Ce changement a aussi rapproché le
+suivi du code : une issue, une branche, une PR et un test portent le même identifiant.
+
 Le workflow retenu impose :
 
 1. une branche par story ou tâche ;
@@ -38,6 +41,10 @@ Le workflow retenu impose :
 4. une relecture et une approbation avant le merge ;
 5. des tests nominaux et d'erreur pour chaque story livrée ;
 6. la mise à jour de la documentation et du board à la clôture du sprint.
+
+Deux règles sont imposées par GitHub plutôt que par convention : seul le Scrum Master peut merger
+dans `main` (ruleset en place dès le début du développement), et lui seul met à jour `dev`
+(ruleset ajouté au sprint 2, après un envoi direct sur `dev`).
 
 La Definition of Done exige notamment que les critères d'acceptation soient satisfaits, que les
 tests passent, que le résultat soit consigné et que la story soit démontrable au PO.
@@ -57,13 +64,17 @@ Le backlog comporte huit epics :
 | E7 | Export et API | Must |
 | E8 | Utilisateurs et sécurité | Must |
 
-Il comprend 22 stories, de S-01 à S-22, pour un total de 68 points. Les stories Must portent le
+Il comprend 22 stories, de S-01 à S-22, pour un total de 76 points : 68 points `Must` et `Should`,
+8 points `Could`. Les stories Must portent le
 parcours critique ingrédients → recettes → calculs → validation → menus. Les stories S-21 et S-22
 restent au backlog avec la priorité `Could`.
 
-Les exports détaillés sont disponibles dans [`docs/backlog/`](../backlog/). Le board GitHub
-Projects reste la source de vérité ; les CSV sont des exports à mettre à jour à la clôture des
-sprints.
+Les exports détaillés sont disponibles dans [`docs/backlog/`](../backlog/), exportés du board le
+12/12/2026. Le board GitHub Projects reste la source de vérité ; sa vue « Rendus » regroupe une
+carte par livrable attendu, avec le lien vers le fichier du dépôt.
+
+En fin de projet, 20 stories sur 22 sont terminées et validées par le PO : les 68 points `Must` et
+`Should`. Seules S-21 et S-22 (`Could`) restent au backlog.
 
 ## 4. Modélisation
 
@@ -76,13 +87,18 @@ Les diagrammes Mermaid du projet décrivent :
 Les choix structurants sont les suivants :
 
 - les propriétés nutritionnelles, le coût et les allergènes d'une recette sont dérivés de ses
-  lignes d'ingrédients ;
+  lignes d'ingrédients, jamais saisis ;
 - `LigneRecette` porte la quantité et relie une recette à un ingrédient ;
 - `Stock` est séparé de `Ingredient` afin de conserver une simulation remplaçable ;
 - le statut d'une recette suit le cycle `BROUILLON` → `A_VALIDER` → `VALIDEE` ou `REFUSEE` ;
-- un menu complet contient deux protéines, un féculent, un légume et un plat végétarien.
+- un `Menu` porte un jour unique et cinq `LigneMenu` : deux protéines, un féculent, un légume et un
+  plat végétarien, chacune avec son emplacement ;
+- la semaine du cycle (1 ou 2) est dérivée de la parité de la semaine ISO du jour, sans saisie ;
+- une `Notification` est adressée à un utilisateur : à la création d'un menu dont le stock ne
+  couvre pas les recettes, chaque intendant en reçoit une.
 
-Les diagrammes devront être réactualisés si le modèle évolue pendant les derniers sprints.
+Les diagrammes ont été mis à jour au sprint 3 (T-40) pour les menus et les notifications ; ils
+correspondent au code livré.
 
 ## 5. Planification
 
@@ -102,20 +118,20 @@ d'une séance de présentation ([`docs/sprints/README.md`](../sprints/README.md)
 
 | Sprint | Séance | Objectif | Points engagés |
 | --- | --- | --- | ---: |
-| 0 | 17/09 → 06/11 | Cadrage : dépôt, stack, outils de suivi, règles d'équipe | 0 |
+| 0 | 17/09, 05/10, 13/10 | Cadrage : dépôt, stack, outils de suivi, règles d'équipe | 0 |
 | 1 | 06/11 | Connexion et ingrédients (S-01, S-02) | 10 |
 | 2 | 09/11 | Recettes, rôles, stock et validation (S-03 à S-08) | 24 |
 | 3 | 10/12 | Menus, notifications et livrables finaux (S-09 à S-16, S-19, S-20) | 29 |
-| 4 | 17/12 | Présentation finale | 0 |
+| 4 | 14/12 | Présentation finale | 0 |
 
 La capacité est calculée par la formule de [`docs/sprints/README.md`](../sprints/README.md) :
 nombre de membres présents × (durée de la séance + heures hors séance).
 
 | Élément | Valeur |
 | --- | --- |
-| Capacité totale réellement disponible | Sprint 0 : non renseignée. Sprints 1 à 3 : 4 × 3 h = 12 h par séance, soit 36 h en séance, plus les heures hors séance (*à renseigner*) |
-| Date réelle de fin | Fin du développement prévue le 10/12/2026, présentation le 17/12/2026 ; date réelle *à renseigner* |
-| Vélocité par sprint | Sprint 1 : 10 points. Sprint 2 : 24 points. Sprint 3 : *à renseigner* |
+| Capacité totale réellement disponible | 6 séances de 3 h à 4 personnes, soit 72 h en séance : 36 h au sprint 0 (3 séances), 12 h à chacun des sprints 1 à 3. Les heures hors séance n'ont pas été suivies |
+| Date réelle de fin | Développement terminé le 10/12/2026 comme prévu (dernier merge : PR #100), présentation le 14/12/2026 |
+| Vélocité par sprint | Sprint 1 : 10 points. Sprint 2 : 24 points, plus 5 hors engagement. Sprint 3 : 29 points |
 | Écart entre planning prévu et planning réel | Voir ci-dessous |
 
 Écarts constatés entre le planning et le déroulement :
@@ -127,11 +143,13 @@ nombre de membres présents × (durée de la séance + heures hors séance).
   09/11 en avançant S-05, S-06 et S-08 ; S-17 et S-18 ont été livrées en plus, sans être engagées
   ([`sprint-2.md`](../sprints/sprint-2.md)). T-16 a été replanifiée au sprint 3.
 - **Sprint 3** : décision du 09/12 de placer tout le reste du backlog `Must` et `Should` dans un
-  seul sprint, la séance du 17/12 étant réservée à la présentation. En cas de manque de temps, S-20
+  seul sprint, la séance du 14/12 étant réservée à la présentation. En cas de manque de temps, S-20
   puis S-14 passent dans les perspectives ; S-21 et S-22 (`Could`) restent au backlog
   ([`sprint-3.md`](../sprints/sprint-3.md)).
-- L'écart en heures entre l'estimé et le réel ne peut pas être calculé : les heures réelles ne sont
-  renseignées dans aucune page de sprint (*à renseigner*).
+- **Sprint 3** réalisé : les 29 points engagés sont livrés le 10/12, le repli prévu n'a pas servi.
+- L'écart en heures entre l'estimé et le réel ne peut pas être calculé : les heures réelles n'ont
+  été saisies ni sur le board, ni dans les pages de sprint. C'est la principale faiblesse du suivi
+  (section 10).
 
 ## 6. Déroulement des sprints
 
@@ -148,7 +166,7 @@ remplacement de Notion par GitHub Projects et le retard de mise à disposition d
 | --- | --- |
 | Tâches terminées | 4 sur 4 (T-01 à T-04), aucun report |
 | Heures estimées | 5 h |
-| Heures réelles | *à renseigner* |
+| Heures réelles | non suivies (36 h de séance) |
 | Actions de rétrospective pour le sprint 1 | 5, toutes vérifiées au sprint 1 ([`sprint-1.md`](../sprints/sprint-1.md)) |
 
 ### Sprint 1 — Connexion et ingrédients
@@ -164,10 +182,10 @@ développer sur sa propre branche.
 | --- | --- |
 | Stories terminées au sens de la Definition of Done | 2 sur 2 (S-01, S-02) |
 | Vélocité | 10 points |
-| Heures estimées / réelles | 8,5 h / *à renseigner* |
+| Heures estimées / réelles | 8,5 h / non suivies |
 | Tests exécutés et passants | 39 sur 39 pour le périmètre du sprint, plus 35 tests en avance sur S-03 et S-04, soit 74 au total ([`docs/tests/sprint-1.md`](../tests/sprint-1.md)) |
 | Anomalies | 2 trouvées, 2 corrigées dans le sprint (B-01 majeure, B-02 mineure) |
-| Retours du PO | validées le 09/11/2026, sans changement demandé ([`CR-S2-revue.md`](../reunions/CR-S2-revue.md)) |
+| Retours du PO | validées le 09/11/2026 ([`CR-S2-revue.md`](../reunions/CR-S2-revue.md)) |
 
 Le 08/11, la répartition a été modifiée : Younes Ben Dhiab a pris le code du chemin critique, et
 les autres membres des tâches indépendantes en avance de phase (pages, calculs de recette, export
@@ -183,30 +201,35 @@ allergènes pendant la validation) ont été livrées en plus.
 | --- | --- |
 | Stories terminées au sens de la Definition of Done | 6 sur 6 (S-03 à S-08) |
 | Vélocité | 24 points |
-| Heures estimées / réelles | *à renseigner* / *à renseigner* (T-23 à T-31 créées sans estimation en heures) |
+| Heures estimées / réelles | non estimées (T-23 à T-31 créées sans estimation) / non suivies |
 | Tests exécutés et passants | 158 sur 158 selon la page de sprint ([`sprint-2.md`](../sprints/sprint-2.md)) ; le rapport de tests, complété par T-16, compte 143 cas sur 143 pour le périmètre S-02 à S-08 et 215 tests réussis sur toute la suite relancée le 10/12/2026 ([`docs/tests/sprint-2.md`](../tests/sprint-2.md)) |
-| Anomalies | 4 comportements relevés (B-01 à B-04), 0 corrigé dans le sprint |
-| Retours du PO | validées le 09/11/2026, sans changement demandé |
+| Anomalies | 4 comportements relevés (B-01 à B-04), 0 corrigé dans le sprint ; B-04 corrigée au sprint 3 |
+| Retours du PO | validées le 09/11/2026 |
 
-Quatre comportements restent à arbitrer avec le PO (B-01 à B-04 du rapport de tests), ainsi que le
-rôle « administrateur » de S-05. La comparaison de S-07 et S-08 à leurs critères (T-16) a été
+Quatre comportements ont été relevés sans critère écrit pour les trancher (B-01 à B-04 du rapport
+de tests), ainsi que la question du rôle « administrateur » de S-05. B-04 a été corrigée au
+sprint 3 ; les autres sont acceptées en l'état (section 9). La comparaison de S-07 et S-08 à leurs critères (T-16) a été
 replanifiée au sprint 3.
 
 ### Sprint 3 — Menus, notifications et livrables finaux
 
-Dernier sprint de développement, le 10/12/2026 : la séance du 17/12 est réservée à la présentation.
+Dernier sprint de développement, le 10/12/2026 : la séance du 14/12 est réservée à la présentation.
 L'objectif est que l'intendant compose les menus d'un cycle de deux semaines à partir des recettes
 validées, que les usagers consultent le menu du jour et que tous les livrables soient prêts
 ([`docs/sprints/sprint-3.md`](../sprints/sprint-3.md)).
 
 Engagement : 29 points sur 10 stories, pour une capacité de 12 h en séance plus les heures hors
-séance du 09/12 (*à renseigner*) :
+séance du 09/12 (non suivies) :
 
 | Responsable | Stories | Points |
 | --- | --- | ---: |
 | Younes Ben Dhiab | S-09, S-10, S-11, S-12 | 13 |
 | Youssef Essid | S-13, S-15, S-19 | 7 |
 | Aziz Mdallel | S-14, S-16, S-20 | 9 |
+
+T-34 (calculs d'un menu, S-13, S-15, S-19) a été reprise par Younes Ben Dhiab le 10/12 pour
+débloquer T-35. Adam Youssef--Muzzi a fait les pages des menus (T-39) et les diagrammes (T-40),
+Youssef Essid les tests de S-07 et S-08 (T-16), le rapport de tests (T-18) et la correction de B-04.
 
 Décisions de planification du 09/12 :
 
@@ -217,29 +240,29 @@ Décisions de planification du 09/12 :
 
 | Élément | Résultat |
 | --- | --- |
-| Stories terminées au sens de la Definition of Done | *à renseigner* |
-| Vélocité | *à renseigner* |
-| Heures estimées / réelles | *à renseigner* / *à renseigner* |
-| Tests exécutés et passants | *à renseigner* (rapport `docs/tests/sprint-3.md` à produire par T-18) |
-| Retours du PO | *à renseigner* (démo finale du 17/12) |
+| Stories terminées au sens de la Definition of Done | 10 sur 10 (S-09 à S-16, S-19, S-20), heures réelles exceptées |
+| Vélocité | 29 points |
+| Heures estimées / réelles | 13,5 h pour les tâches estimées (T-32 à T-40 non estimées) / non suivies |
+| Tests exécutés et passants | 73 cas sur 73 pour S-09 à S-20 ; 237 sur 237 sur toute la suite ([`docs/tests/sprint-3.md`](../tests/sprint-3.md)) |
+| Anomalies | aucune nouvelle ; B-04 du sprint 2 corrigée, avec un test qui reproduit l'erreur |
+| Retours du PO | validées le 10/12/2026, ainsi que S-17 et S-18 ([`CR-S3-revue.md`](../reunions/CR-S3-revue.md)) |
 
 ## 7. Suivi quantitatif
 
 Les valeurs planifiées proviennent du planning révisé le 06/11 ([`docs/sprints/README.md`](../sprints/README.md)).
-Les valeurs réalisées ne doivent pas être déduites des commits : elles doivent venir du board et
-des pages de sprint.
+Les valeurs réalisées viennent du board et des pages de sprint.
 
 | Sprint | Points planifiés | Points réalisés | Heures planifiées | Heures réelles | Vélocité |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 0 | 0 | 0 | 5 | *à renseigner* | — |
-| 1 | 10 | 10 | 8.5 | *à renseigner* | 10 |
-| 2 | 24 | 24 | *à renseigner* | *à renseigner* | 24 |
-| 3 | 29 | *à renseigner* | *à renseigner* | *à renseigner* | *à renseigner* |
+| 0 | 0 | 0 | 5 | non suivies | — |
+| 1 | 10 | 10 | 8.5 | non suivies | 10 |
+| 2 | 24 | 29 (dont 5 hors engagement) | non estimées | non suivies | 24 |
+| 3 | 29 | 29 | 13,5 (tâches estimées) | non suivies | 29 |
 | 4 | 0 | — | — | — | — |
-| **Total** | **63** | ***à renseigner*** | ***à renseigner*** | ***à renseigner*** | — |
+| **Total** | **63** | **68** | — | — | — |
 
 Le sprint 2 était prévu à 13 points au planning du 06/11 ; l'équipe l'a porté à 24 points au
-planning du 09/11. Le sprint 4 (17/12) est réservé à la présentation finale.
+planning du 09/11. Le sprint 4 (14/12) est réservé à la présentation finale.
 
 Les sprints 1 à 3 engagent 63 points au total. S-17 (3 points) et S-18 (2 points), livrées au
 sprint 2 sans y être engagées, ne figurent dans l'engagement d'aucun sprint ; S-21 et S-22
@@ -252,15 +275,39 @@ Autres indicateurs issus des pages de sprint :
 | 0 | 0 (4 tâches) | 4 tâches sur 4 | aucune |
 | 1 | 2 | 2 | S-03, T-13 à T-16 (sorties au planning) |
 | 2 | 6 | 6 | T-16 |
-| 3 | 10 | *à renseigner* | *à renseigner* |
+| 3 | 10 | 10 | aucune |
 
-La capacité de 12 h par séance est connue pour les sprints 1 à 3, mais les heures hors séance et
-les heures réelles ne sont renseignées dans aucune page : le rapport entre charge et capacité ne
-peut pas encore être calculé.
+La vélocité est passée de 10 à 24 puis 29 points par séance. Deux raisons, visibles dans les pages
+de sprint : les tâches en avance de phase (T-23, T-24) et la préparation des issues avant la séance
+(09/12). Les heures réelles n'ayant pas été saisies, le rapport entre charge et capacité ne peut
+pas être calculé ; seule la capacité en séance est mesurée.
 
-> Le planning initial de l'export [`docs/backlog/sprints.csv`](../backlog/sprints.csv) prévoyait
-> 15, 19, 20 et 14 points pour les sprints 1 à 4, puis un sprint 5. Cet écart avec le planning
-> révisé le 06/11 doit être expliqué dans le bilan final.
+Le planning initial de l'export [`docs/backlog/sprints.csv`](../backlog/sprints.csv) prévoyait
+15, 19, 20 et 14 points pour les sprints 1 à 4, puis un sprint 5 de clôture. Il supposait une
+séance par semaine ; le calendrier réel n'en comptait que trois après le cadrage. Le planning
+révisé le 06/11 a donc réparti les mêmes stories sur trois sprints, en gardant le périmètre complet
+et en plaçant S-21 et S-22 (`Could`) en variable d'ajustement.
+
+### Budget et coûts
+
+Le TP ne fixe pas de budget en euros. Pour donner un ordre de grandeur, le temps de l'équipe est
+valorisé au SMIC horaire brut de 2026, **12,02 € de l'heure (hypothèse)**.
+
+| Poste | Base | Montant |
+| --- | --- | ---: |
+| Développement et gestion de projet en séance | 6 séances × 3 h × 4 personnes = 72 h | 865,44 € |
+| Présentation finale du 14/12 et sa préparation | non comptées | non chiffré |
+| Travail hors séance | non suivi | non chiffré |
+| Suivi et code : GitHub (dépôt, Issues, Projects, rulesets) | offre gratuite | 0 € |
+| Notion | abandonné le 06/11, devenu payant | 0 € |
+| Assistants de code : GitHub Copilot (GitHub Student Developer Pack) et OpenCode | offre étudiante, outil open source | 0 € |
+| Stack : Python, FastAPI, SQLAlchemy, SQLite, Jinja2, pytest, reportlab | logiciels libres | 0 € |
+| Hébergement | application exécutée en local | 0 € |
+| **Total** | 72 h en séance | **865,44 €** |
+
+Les 68 points livrés reviennent à environ 12,70 € par point (865,44 € pour 68 points).
+Le coût réel est plus élevé : les heures hors séance, non suivies, n'y figurent pas. Le choix
+d'outils gratuits est délibéré ; il a été mis à l'épreuve quand Notion est devenu payant.
 
 ## 8. Réalisation technique
 
@@ -278,9 +325,21 @@ L'application est organisée autour de :
 - [`app/templates/`](../../app/templates/), qui contient le front Jinja2 ;
 - [`tests/`](../../tests/), qui contient les tests unitaires et d'intégration.
 
-Les premières difficultés techniques ont porté sur la gestion des sessions serveur, la validation
-des formulaires, la protection des pages et la conservation des données saisies lors d'une erreur.
-Les difficultés et corrections restantes devront être ajoutées à partir des rapports de tests.
+Les calculs métier (coût, nutrition, allergènes, ingrédients manquants, calculs d'un menu) sont
+regroupés dans [`app/calculs.py`](../../app/calculs.py), sans dépendance à la base : ils sont
+testés directement. Les exports PDF utilisent reportlab ([`app/pdf.py`](../../app/pdf.py)), les
+notifications sont créées par [`app/notifications.py`](../../app/notifications.py), et l'accès par
+rôle est contrôlé par la dépendance `exiger_role` de [`app/auth.py`](../../app/auth.py).
+
+Principales difficultés techniques et leur traitement :
+
+| Difficulté | Traitement |
+| --- | --- |
+| Sessions serveur, protection des pages, saisie perdue après une erreur | Session en base, dépendances `exiger_connexion` et `exiger_role`, formulaire réaffiché avec la saisie (contrat complété après B-01 du sprint 1) |
+| SQLite n'applique pas les clés étrangères par défaut | Activation à chaque connexion ; suppression d'une recette utilisée dans un menu refusée (409) |
+| Pas d'outil de migration | Base recréée après chaque changement de modèle, consigne écrite dans `CLAUDE.md` et le guide de démarrage |
+| Travail en parallèle sur des fichiers communs | Contrat dans chaque issue ; un seul conflit (PR #92 et #93, même import), résolu en gardant les deux |
+| Fiche d'une recette sans ingrédient en erreur 500 (B-04) | Test qui reproduit l'erreur, puis correction (PR #99) |
 
 ## 9. Tests et qualité
 
@@ -303,29 +362,28 @@ Résultats par rapport de tests :
 | --- | --- | ---: | ---: | ---: | --- |
 | [Sprint 1](../tests/sprint-1.md) | S-01, S-02, T-22 | 39 (74 avec les tests en avance sur S-03 et S-04) | 39 (74) | 0 | 2 / 2 |
 | [Sprint 2](../tests/sprint-2.md) | S-02 à S-08 (T-16) | 143, dont 37 ajoutés par T-16 | 143 | 0 | 4 / 0 (à arbitrer avec le PO) |
-| Sprint 3 | S-09 à S-16, S-19, S-20 | *à renseigner* | *à renseigner* | *à renseigner* | *à renseigner* |
+| [Sprint 3](../tests/sprint-3.md) | S-09 à S-20 (T-18) | 73 | 73 | 0 | 0 nouvelle / 1 (B-04 du sprint 2) |
 
-Consolidation à la date du dernier rapport (valeurs finales à mettre à jour avec le rapport du
-sprint 3, T-18) :
+Consolidation en fin de projet :
 
 | Indicateur | Valeur |
 | --- | --- |
-| Nombre total de tests | 215 sur toute la suite, relancée le 10/12/2026 ([`sprint-2.md`](../tests/sprint-2.md), section 6) |
-| Tests réussis | 215 |
+| Nombre total de tests | 237 sur toute la suite, sur `main` au commit `ae4de3a` ; 238 après la PR #102 (TC-S03-20, libellés des listes) |
+| Tests réussis | 237 |
 | Tests échoués | 0 |
-| Bugs corrigés | 2 (B-01 et B-02 du sprint 1) ; les 4 comportements du sprint 2 restent ouverts ; sprint 3 *à renseigner* |
+| Bugs corrigés | 3 : B-01 et B-02 du rapport du sprint 1, B-04 du rapport du sprint 2 (chaque rapport numérote ses anomalies à partir de B-01) ; B-01 à B-03 du rapport du sprint 2 acceptés en l'état |
 | Couverture mesurée | non mesurée (aucun outil de mesure installé) |
 | Dette de test acceptée | voir ci-dessous |
 
-Anomalies encore ouvertes, relevées au sprint 2 sans échec de test, faute de critère écrit qui les
-tranche :
+Anomalies du sprint 2, relevées sans échec de test faute de critère écrit qui les tranche. Les
+questions posées au PO le 09/11 n'ont pas été tranchées ; l'équipe garde le comportement actuel :
 
 | # | Description | Gravité | Statut |
 | --- | --- | --- | --- |
-| B-01 | Une recette `VALIDEE` peut être modifiée et reste `VALIDEE`, sans nouvelle validation | *à renseigner* | ouverte |
-| B-02 | Tout compte connecté, par exemple un intendant, peut créer, modifier et supprimer des recettes et des ingrédients, alors que S-03 parle du chef | *à renseigner* | ouverte |
-| B-03 | Le même ingrédient peut figurer sur plusieurs lignes d'une recette | *à renseigner* | ouverte |
-| B-04 | La fiche d'une recette sans aucune ligne répond 500 (cas obtenu seulement en créant la recette directement en base) | mineure | ouverte |
+| B-01 | Une recette `VALIDEE` peut être modifiée et reste `VALIDEE`, sans nouvelle validation | majeure | acceptée en l'état, en perspective |
+| B-02 | Tout compte connecté, par exemple un intendant, peut créer, modifier et supprimer des recettes et des ingrédients, alors que S-03 parle du chef | majeure | acceptée en l'état, en perspective |
+| B-03 | Le même ingrédient peut figurer sur plusieurs lignes d'une recette | mineure | acceptée : les calculs additionnent les quantités |
+| B-04 | La fiche d'une recette sans aucune ligne répond 500 (cas obtenu seulement en créant la recette directement en base) | mineure | corrigée le 10/12/2026 (PR #99) |
 
 Dette de test assumée dans les rapports :
 
@@ -334,62 +392,80 @@ Dette de test assumée dans les rapports :
 | Rendu visuel des pages | Les tests vérifient les réponses et le contenu HTML, pas l'affichage ; couvert par la démo |
 | Taux de couverture du code | Aucun outil de mesure installé |
 | Modification et suppression d'un ingrédient sans session | Critère de S-01, hors du périmètre S-02 à S-06 |
-| Rôle « administrateur » de S-05 | Absent des rôles du projet, à confirmer avec le PO |
+| Rôle « administrateur » de S-05 | Absent des rôles du projet ; question au PO non tranchée |
 
-Les tests manuels d'acceptation prévus dans les rapports (scénarios de démo au PO) n'ont pas de
-résultat consigné : *à renseigner*.
+Tests manuels d'acceptation : les présentations au PO du 09/11 et du 10/12 ont validé S-01 à S-20 ([`docs/reunions/`](../reunions/)). Les 12 étapes du scénario de la démo
+finale ont été vérifiées sur l'application le 10/12 ([`scenario-demo.md`](scenario-demo.md)).
 
 ## 10. Rétrospective globale
 
 ### Ce qui a fonctionné
 
-- Le backlog initial a été structuré avec des epics, stories, priorités et estimations.
-- Les règles Git et la Definition of Done ont été écrites avant l'accélération du développement.
-- Le chemin critique métier a été identifié et a guidé le déplacement de S-03.
-- GitHub Projects relie désormais les tâches, les statuts et les pull requests au dépôt.
-- La stack retenue limite la configuration et permet de partager une base de code unique.
+- Le backlog complet (8 epics, 22 stories estimées) était prêt dès le cadrage, et le chemin
+  critique a guidé chaque arbitrage de planning.
+- Le passage de Notion à GitHub Projects s'est fait en une séance, et a relié le suivi au code.
+- Les contrats écrits dans les issues ont permis à quatre personnes de travailler en parallèle sur
+  des branches indépendantes.
+- La traçabilité est complète : chaque story se suit de l'issue à la branche, aux commits, à la PR
+  et aux cas de test `TC-Sxx-yy`.
+- Les règles importantes sont imposées par GitHub (rulesets sur `main` et `dev`), pas seulement
+  écrites.
+- La vélocité a augmenté à chaque sprint (10, 24, 29 points) ; toutes les stories `Must` et
+  `Should` sont livrées et validées par le PO.
 
 ### Ce qui a posé problème
 
-- Le projet a démarré tardivement et plusieurs séances n'ont pas produit de livrable.
-- La capacité réelle n'a pas été mesurée assez tôt.
-- Le premier engagement du sprint 1 dépassait la capacité disponible.
-- Plusieurs tâches ont d'abord été créées sans responsable.
-- Les comptes rendus, rapports de tests et heures réelles restent à tenir au fil des séances.
+- Trois séances sans livrable au départ, et un mois sans séance entre le 09/11 et le 10/12.
+- Les heures réelles n'ont jamais été saisies : la vélocité en heures et la qualité des estimations
+  ne sont pas mesurables.
+- Plusieurs tâches ont été créées sans estimation en heures (T-23 à T-40).
+- Des comportements sans critère écrit (B-01 à B-03) ont été trouvés tard, et les questions au PO
+  sont restées sans réponse.
+- Le sprint 3 dépendait d'une chaîne de tâches (T-32, puis T-33 et T-35) : une tâche en retard
+  bloquait les suivantes.
+- Les rétrospectives et une partie des livrables ont été concentrées en fin de projet.
 
 ### Leçons retenues
 
-1. Mesurer la capacité avant d'engager les stories permet d'éviter un sprint sans marge.
-2. Découper les stories en tâches affectées rend les blocages visibles plus tôt.
-3. Le chemin critique doit guider les priorités lorsque le temps est limité.
-4. Les retours du PO, les heures et les résultats de tests doivent être consignés le jour même.
-5. Une Definition of Done utile doit être appliquée au board, au code et à la documentation.
+1. Saisir les heures à la fin de chaque tâche : sans ce chiffre, on ne peut ni vérifier une
+   estimation, ni défendre un planning.
+2. Écrire le contrat d'une tâche avant de l'affecter : c'est ce qui rend le travail parallèle
+   possible.
+3. Une règle d'équipe tient quand l'outil l'impose (rulesets), pas quand elle est seulement écrite.
+4. Préparer le sprint avant la séance : le sprint 3 a livré 29 points en une séance parce que ses
+   issues étaient prêtes la veille.
+5. Poser les questions au PO dès qu'un critère manque, et noter la réponse dans un CR le jour même.
+
+### Ce qu'on ferait autrement
+
+- Faire la rétrospective en fin de chaque séance, même en 10 minutes.
+- Mettre une estimation en heures sur chaque tâche au planning, et le réel sur le board avant de
+  passer la carte à « Terminé ».
+- Écrire les critères d'acceptation des rôles et du workflow (qui peut modifier quoi) dès le
+  cadrage.
 
 ### Actions d'amélioration
 
 | Action | Responsable | Échéance | Statut |
 | --- | --- | --- | --- |
-| Renseigner les heures réelles dans le board et les pages de sprint | *à confirmer* | *à renseigner* | à faire |
-| Produire un rapport de tests pour chaque sprint | Youssef Essid | *à renseigner* | à faire |
-| Consigner chaque démo et décision du PO dans un CR | *à confirmer* | à chaque sprint | en cours |
-| Recalculer la vélocité avant chaque nouvel engagement | Scrum Master | chaque planning | à faire |
+| Renseigner les heures réelles dans le board et les pages de sprint | chacun | chaque tâche | non tenue : retenue comme leçon |
+| Produire un rapport de tests pour chaque sprint | Youssef Essid | chaque sprint | faite (sprints 1 à 3) |
+| Consigner chaque démo et décision du PO dans un CR | Younes Ben Dhiab | à chaque sprint | faite (CR du 06/11, du 09/11 et du 10/12) |
+| Recalculer la vélocité avant chaque nouvel engagement | Scrum Master | chaque planning | faite (10, puis 24, puis 29 points) |
 
 ## 11. Perspectives
 
-Les perspectives dépendent de la vélocité réellement obtenue et de la validation du PO.
+Toutes les stories `Must` et `Should` sont livrées. Si le projet continuait, le sprint suivant
+porterait sur :
 
-Les fonctionnalités encore prévues au sprint 3 sont la composition des menus, le cycle de deux
-semaines, le menu du jour, le coût, les allergènes et la nutrition d'un menu, son export PDF et les
-notifications. Celles qui ne seraient pas terminées le 10/12 seront listées ici.
-
-Les stories suivantes restent explicitement hors engagement à ce stade :
-
-- S-21 — alerte de non-respect du cycle (`Could`) ;
-- S-22 — API des menus pour un site externe (`Could`).
-
-Si le projet continuait après la clôture, il faudrait également renforcer la couverture des rôles,
-ajouter des migrations de base de données, automatiser davantage la vérification du workflow et
-préparer l'API externe à partir d'un contrat versionné.
+- **Fonctionnalités restées au backlog** : S-21, alerte de non-respect du cycle (`Could`, 3 points),
+  et S-22, API des menus pour un site externe (`Could`, 5 points), à partir d'un contrat versionné.
+- **Règles métier à trancher avec le PO** : modification d'une recette déjà validée (B-01), droits
+  de création des recettes et des ingrédients (B-02), ingrédient en double dans une recette
+  (B-03), rôle « administrateur » de S-05, et nouvelle proposition d'une recette refusée.
+- **Technique** : un outil de migration de base de données, la mesure de la couverture des tests,
+  et un déploiement sur un serveur plutôt qu'une exécution en local.
+- **Process** : heures réelles saisies à chaque tâche et rétrospective à chaque séance.
 
 ## Annexes
 
@@ -398,5 +474,7 @@ préparer l'API externe à partir d'un contrat versionné.
 - Planning : [`docs/planning-gantt.md`](../planning-gantt.md)
 - Sprints : [`docs/sprints/`](../sprints/)
 - Comptes rendus : [`docs/reunions/`](../reunions/)
+- Rapports de tests : [`docs/tests/`](../tests/)
+- Scénario de la démo finale : [`scenario-demo.md`](scenario-demo.md)
 - Tests : [`docs/tests/`](../tests/)
 - Workflow Git : [`CONTRIBUTING.md`](../../CONTRIBUTING.md)

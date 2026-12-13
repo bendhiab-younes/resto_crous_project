@@ -1,6 +1,8 @@
 # Documentation du projet
 
-Index de toute la documentation. Le dépôt est la **référence unique** pour les rendus : ce qui
+Index de toute la documentation. Sur le board, la vue **Rendus** du
+[GitHub Project](https://github.com/users/bendhiab-younes/projects/1) donne une carte par rendu,
+avec son lien. Le dépôt est la **référence unique** pour les rendus : ce qui
 n'est pas ici (ou exporté ici depuis le board GitHub Projects) n'existe pas pour l'évaluation.
 
 ## Conduite du projet
@@ -33,20 +35,20 @@ n'est pas ici (ou exporté ici depuis le board GitHub Projects) n'existe pas pou
 | [`rapport/plan-du-rapport.md`](rapport/plan-du-rapport.md) | Plan du rapport et correspondance rendu → source |
 | [`rapport/rapport-final.md`](rapport/rapport-final.md) | Rapport final (T-21) |
 | [`rapport/scenario-demo.md`](rapport/scenario-demo.md) | Scénario de la démo finale (T-19) |
-| [`rapport/rapport-final.md`](rapport/rapport-final.md) | Rapport final évolutif et rétrospective globale (T-21) |
 
 ## Correspondance rendus attendus → livrables
 
 | Rendu attendu | Où il se trouve | État |
 | --- | --- | --- |
-| Code + git + documentation | dépôt, `CONTRIBUTING.md`, `docs/` | à produire à partir du sprint 1 |
-| Rapport | `docs/rapport/` | brouillon évolutif commencé, à compléter jusqu'à la clôture |
-| Modélisation UML ou Gantt | `docs/uml/`, `docs/planning-gantt.md` | première version faite |
-| Rapports de tests | `docs/tests/` | sprint 1 rédigé, un rapport par sprint |
-| Comptes rendus de réunions | `docs/reunions/` | template + CR de cadrage |
-| Définition des sprints et estimations | `docs/sprints/`, `docs/backlog/` | faits (capacité à renseigner) |
-| Rétrospective du projet | rétros de sprint + `docs/rapport/` | par sprint, consolidée en sprint 5 |
-| Démo | `docs/rapport/scenario-demo.md` (T-19) | brouillon, à répéter le 10/12 |
+| Code + git + documentation | dépôt, `CONTRIBUTING.md`, `docs/` | fait : S-01 à S-20 sur `main`, 238 tests |
+| Rapport | `docs/rapport/rapport-final.md` | fait |
+| Modélisation UML ou Gantt | `docs/uml/`, `docs/planning-gantt.md` | fait, à jour des menus et notifications (T-40) |
+| Rapports de tests | `docs/tests/` | fait : sprints 1, 2 et 3 |
+| Comptes rendus de réunions | `docs/reunions/` | fait : cadrage, 06/11, 09/11, 10/12 |
+| Définition des sprints et estimations | `docs/sprints/`, `docs/backlog/` | fait, backlog exporté le 12/12 ; heures réelles non suivies |
+| Rétrospective du projet | rétros de sprint + section 10 du rapport | fait : rétros de sprint 1 à 3 et section 10 |
+| Démo | `docs/rapport/scenario-demo.md` (T-19) | fait, vérifié le 10/12 ; à répéter avant le 14/12 |
+| Présentation | `docs/rapport/presentation-finale.pdf` (T-20) | fait, exporté des slides |
 
 ## Conventions d'écriture
 

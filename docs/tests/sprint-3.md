@@ -17,7 +17,7 @@
 
 Une fonction de test à plusieurs variantes compte pour une ligne dans le tableau, et pour autant de cas que de variantes dans ce total.
 
-Verdict : *les tests automatisés de S-09 à S-20 sont tous réussis ; la validation du périmètre reste à prononcer après la démo au PO du 17/12.*
+Verdict : *les tests automatisés de S-09 à S-20 sont tous réussis ; le périmètre a été validé par le PO le 10/12 (`docs/reunions/CR-S3-revue.md`).*
 
 ## 2. Cas de test
 
@@ -138,15 +138,28 @@ contournement nécessaire · **mineure** : gêne sans conséquence fonctionnelle
 
 ## 4. Tests manuels d'acceptation (démo PO)
 
+Répétition à blanc du 13/12/2026 sur une base de démo neuve, parcours complet joué par requêtes HTTP sur l'application lancée (comptes `chef` et `intendant`). La démo devant le PO a lieu le 14/12.
+
 | Étape du scénario | Attendu | Observé | OK |
 | --- | --- | --- | --- |
-| *à renseigner pendant la démo du 17/12* | | | ☐ |
+| 1. Ouvrir `/ingredients` sans session | Pas d'accès sans session | Redirection vers `/connexion` | ☑ |
+| 2. Créer un ingrédient au coût négatif, puis corriger | Saisie refusée, puis ingrédient créé | Refus 422 : « Le coût ne peut pas être négatif. » ; ingrédient créé après correction | ☑ |
+| 3. Fiche « Crêpes » | Coût, nutrition, allergènes calculés | 1,52 € ; Gluten, Lait, Œufs ; 160,8 kcal, 6,6 g de protéines, 23,9 g de glucides, 3,9 g de lipides (pour 100 g) | ☑ |
+| 4. Proposer la recette | Statut « à valider » | Statut « À valider » | ☑ |
+| 5. Validations, puis Crêpes avec 0 g d'œufs | Ingrédient manquant, validation impossible | « Le stock est insuffisant pour : Œufs » ; validation refusée (409) | ☑ |
+| 6. Stock des œufs à 2000 g, puis valider | Recette validée | Statut « Validée » | ☑ |
+| 7. PDF de la recette | Document PDF | PDF valide, 2 243 octets | ☑ |
+| 8. Composer le menu du jour (2 protéines, féculent, légume, végétarien) | Menu enregistré, recettes validées uniquement | Menu créé avec les 5 recettes | ☑ |
+| 9. Ouvrir le menu | Coût, allergènes, nutrition approximative | 5,34 € ; allergène Poissons ; 248,0 kcal, 11,6 g, 17,1 g, 14,9 g (moyenne pour 100 g) | ☑ |
+| 10. PDF du menu | Document PDF | PDF valide, 2 137 octets | ☑ |
+| 11. Notifications | Ingrédient manquant pour le menu | « Stock insuffisant pour le menu du 13/12/2026 : Huile d'olive. » | ☑ |
+| 12. Menu du jour sans compte | Menu consultable | Page affichée, avec « Poulet rôti » | ☑ |
 
 ## 5. Ce qui n'est pas testé (dette de test assumée)
 
 | Zone non couverte | Pourquoi | Quand on la couvre |
 | --- | --- | --- |
-| Cas de test au nom de S-18 | Aucun test ne porte l'identifiant `TC_S18` ; S-18 est vérifiée par TC-S08-09 (coût, allergènes et nutrition sur la page de validation) et TC-S08-23, écrits pour S-08 | *à renseigner* |
+| Cas de test au nom de S-18 | Aucun test ne porte l'identifiant `TC_S18` ; S-18 est vérifiée par TC-S08-09 (coût, allergènes et nutrition sur la page de validation) et TC-S08-23, écrits pour S-08 | Non prévu : la couverture existe sous l'identifiant de S-08 |
 | Contenu visuel des PDF et des pages | Les tests vérifient que le document est un PDF et les données transmises, pas son rendu | Démo au PO |
 
 ## 6. Sortie brute de la suite de tests

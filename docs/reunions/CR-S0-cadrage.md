@@ -1,9 +1,9 @@
-# CR — Réunion de cadrage interne — Sprint 0 — <JJ/MM/AAAA>
+# CR — Réunion de cadrage interne — Sprint 0 — 17/09/2026
 
 - **Type** : réunion interne de cadrage (sans le PO)
-- **Date et durée** : <JJ/MM/AAAA>, <durée>
+- **Date et durée** : 17/09/2026, 3 h (14:30–17:30)
 - **Présents** : Younes Ben Dhiab, Adam Youssef--Muzzi, Aziz Mdallel, Youssef Essid
-- **Animateur** : <nom> — **Rédacteur du CR** : <nom>
+- **Animateur** : Younes Ben Dhiab — **Rédacteur du CR** : Younes Ben Dhiab
 
 > Compte rendu corrigé le 06/11/2026 : les statuts reflètent ce qui a réellement été fait, avec la
 > date quand ils ont changé après la réunion. Suite dans [`CR-S1-planning.md`](CR-S1-planning.md).

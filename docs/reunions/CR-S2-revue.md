@@ -1,10 +1,10 @@
 # CR — Revue des sprints 1 et 2 — Sprint 2 — 09/11/2026
 
 - **Type** : présentation rapide de l'avancement au PO
-- **Date et durée** : 09/11/2026, <durée>
-- **Présents** : <noms> — **PO** : enseignant présent
-- **Absents** : <noms>
-- **Animateur** : Younes Ben Dhiab — **Rédacteur du CR** : <nom>
+- **Date et durée** : 09/11/2026, 3 h (14:30–17:30)
+- **Présents** : Younes Ben Dhiab, Aziz Mdallel, Youssef Essid, Adam Youssef--Muzzi — **PO** : enseignant présent
+- **Absents** : aucun
+- **Animateur** : Younes Ben Dhiab — **Rédacteur du CR** : Younes Ben Dhiab
 
 ## 1. Ordre du jour
 
@@ -15,14 +15,14 @@
 
 | Story | Présentée | Réaction du PO |
 | --- | --- | --- |
-| S-01 — Authentification | oui | validée, sans changement demandé |
-| S-02 — Gestion des ingrédients | oui | validée, sans changement demandé |
-| S-03 — Création d'une recette | oui | validée, sans changement demandé |
-| S-04 — Nutrition, allergènes et coût d'une recette | oui | validée, sans changement demandé |
-| S-05 — Gestion des rôles | oui | validée, sans changement demandé |
-| S-06 — Proposition d'une recette à la validation | oui | validée, sans changement demandé |
-| S-07 — Saisie du stock des ingrédients | oui | validée, sans changement demandé |
-| S-08 — Validation ou refus d'une recette selon le stock | oui | validée, sans changement demandé |
+| S-01 — Authentification | oui | validée |
+| S-02 — Gestion des ingrédients | oui | validée |
+| S-03 — Création d'une recette | oui | validée |
+| S-04 — Nutrition, allergènes et coût d'une recette | oui | validée |
+| S-05 — Gestion des rôles | oui | validée |
+| S-06 — Proposition d'une recette à la validation | oui | validée |
+| S-07 — Saisie du stock des ingrédients | oui | validée |
+| S-08 — Validation ou refus d'une recette selon le stock | oui | validée |
 
 ## 3. Retours et nouvelles demandes du PO
 

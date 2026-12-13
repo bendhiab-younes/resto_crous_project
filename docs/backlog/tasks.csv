@@ -1,22 +1,41 @@
 ID,Tache,Description,Type,Story,Sprint,Assigne,Est. (h),Reel (h),Statut
-T-01,"Créer le dépôt GitHub public et définir le workflow git (branches, PR)","Dépôt avec README, .gitignore, dossier /docs. Règles : branche main protégée, une branche par story, PR avec 1 relecture.",Setup,,0,"Adam Youssef--Muzzi, Younes Ben Dhiab",1,,En cours
-T-02,"Choisir la stack et documenter la décision (ADR)","Comparer les options, décider en équipe, rédiger une page : contexte, options, décision, conséquences.",Setup,,0,Toute l'équipe,1.5,,En cours
-T-03,"Rédiger la Definition of Done et répartir les rôles","Définir quand une story est « terminée » (codée, testée, relue, mergée, documentée) et attribuer les rôles de l'équipe.",Process,,0,Younes Ben Dhiab,1,,En cours
-T-04,"Structurer le board GitHub Projects et donner l'accès au PO","Créer les tableaux et pages de sprint, importer le backlog, partager l'espace avec l'enseignant.",Setup,,0,Aziz Mdallel,1.5,,À faire
-T-05,"Diagramme de cas d'usage","Représenter les acteurs (chef, intendant, gestion centrale, usager) et leurs interactions avec le système.",Doc,,1,Adam Youssef--Muzzi,0.5,,À faire
-T-06,"Diagramme de classes","Modéliser les entités principales (utilisateur, ingrédient, recette, menu, stock) et leurs relations.",Doc,,1,Adam Youssef--Muzzi,1,,À faire
-T-07,"Modèle User + hash du mot de passe","Créer l'entité utilisateur avec stockage sécurisé du mot de passe (haché).",Dev,S-01,1,,1,,À faire
-T-08,"Endpoints login/logout","Permettre la connexion et la déconnexion et protéger l'accès aux pages.",Dev,S-01,1,,1,,À faire
-T-09,"Page de connexion","Écran de saisie identifiant/mot de passe avec message d'erreur.",Dev,S-01,1,,0.5,,À faire
-T-10,"Modèle Ingrédient + migration","Créer l'entité ingrédient (nom, allergènes, valeurs nutritionnelles, coût) et sa table en base.",Dev,S-02,1,,0.5,,À faire
-T-11,"CRUD API ingrédients","Créer, lire, modifier, supprimer des ingrédients côté serveur, avec validation des données.",Dev,S-02,1,,1,,À faire
-T-12,"Écrans liste et formulaire d'ingrédients","Interface pour consulter la liste des ingrédients et en ajouter/modifier.",Dev,S-02,1,Adam Youssef--Muzzi,1.5,,À faire
-T-13,"Modèle Recette + lignes d'ingrédients","Créer l'entité recette (titre, type, végétarien, procédure) liée à ses ingrédients avec quantités.",Dev,S-03,1,,1,,À faire
-T-14,"CRUD API recettes","Créer, lire, modifier, supprimer des recettes côté serveur, avec leurs ingrédients.",Dev,S-03,1,,1,,À faire
-T-15,"Formulaire de recette","Interface de saisie d'une recette avec ajout dynamique de lignes d'ingrédients.",Dev,S-03,1,Adam Youssef--Muzzi,1.5,,À faire
-T-16,"Tests des API ingrédients et recettes","Écrire des tests automatisés (cas nominaux et erreurs) et noter les résultats pour le rapport.",Test,"S-02, S-03",1,,1,,À faire
-T-17,"Revue de sprint, compte rendu PO et rétrospective","Démo au PO, compte rendu de la réunion, bilan du sprint (points, heures, difficultés, actions).",Process,,1,,0.5,,À faire
-T-18,"Stabilisation, correction de bugs, rapport de tests","Corriger les défauts restants, relancer l'ensemble des tests, consolider les résultats pour le rapport.",Test,,4,,3,,À faire
-T-19,"Démo finale (scénario et répétition)","Écrire le scénario de démonstration de bout en bout et le répéter avec l'équipe.",Process,,5,,2,,À faire
-T-20,"Présentation finale (rétrospective, leçons, perspectives)","Préparer les slides : déroulement du projet, difficultés, leçons, pistes d'évolution.",Doc,,5,,3,,À faire
-T-21,"Rapport final et rétrospective","Consolider le rapport : backlog, UML, Gantt, tests, comptes rendus, rétrospective globale.",Doc,,5,Adam Youssef--Muzzi,4,,À faire
+T-01,"Créer le dépôt GitHub public et définir le workflow git (branches, PR)","Dépôt avec README, .gitignore, dossier /docs. Règles : branche main protégée, une branche par story, PR avec 1 relecture.",Setup,,0,"Younes Ben Dhiab, Adam Youssef--Muzzi",1,,Terminé
+T-02,Choisir la stack et documenter la décision (ADR),"Comparer les options, décider en équipe, rédiger une page : contexte, options, décision, conséquences.",Setup,,0,,1.5,,Terminé
+T-03,Rédiger la Definition of Done et répartir les rôles,"Définir quand une story est « terminée » (codée, testée, relue, mergée, documentée) et attribuer les rôles de l'équipe.",Process,,0,Younes Ben Dhiab,1,,Terminé
+T-04,Structurer le board GitHub Projects et donner l'accès au PO,"Créer les tableaux et pages de sprint, importer le backlog, partager l'espace avec l'enseignant.",Setup,,0,Aziz Mdallel,1.5,,Terminé
+T-05,Diagramme de cas d'usage,"Représenter les acteurs (chef, intendant, gestion centrale, usager) et leurs interactions avec le système.",Doc,,1,Adam Youssef--Muzzi,0.5,,Terminé
+T-06,Diagramme de classes,"Modéliser les entités principales (utilisateur, ingrédient, recette, menu, stock) et leurs relations.",Doc,,1,Adam Youssef--Muzzi,1,,Terminé
+T-07,Modèle User + hash du mot de passe,Créer l'entité utilisateur avec stockage sécurisé du mot de passe (haché).,Dev,S-01,1,Younes Ben Dhiab,1,,Terminé
+T-08,Endpoints login/logout,Permettre la connexion et la déconnexion et protéger l'accès aux pages.,Dev,S-01,1,Younes Ben Dhiab,1,,Terminé
+T-09,Page de connexion,Écran de saisie identifiant/mot de passe avec message d'erreur.,Dev,S-01,1,Adam Youssef--Muzzi,0.5,,Terminé
+T-10,Modèle Ingrédient + migration,"Créer l'entité ingrédient (nom, allergènes, valeurs nutritionnelles, coût) et sa table en base.",Dev,S-02,1,Younes Ben Dhiab,0.5,,Terminé
+T-11,CRUD API ingrédients,"Créer, lire, modifier, supprimer des ingrédients côté serveur, avec validation des données.",Dev,S-02,1,Younes Ben Dhiab,1,,Terminé
+T-12,Écrans liste et formulaire d'ingrédients,Interface pour consulter la liste des ingrédients et en ajouter/modifier.,Dev,S-02,1,Adam Youssef--Muzzi,1.5,,Terminé
+T-13,Modèle Recette + lignes d'ingrédients,"Créer l'entité recette (titre, type, végétarien, procédure) liée à ses ingrédients avec quantités.",Dev,S-03,2,Younes Ben Dhiab,1,,Terminé
+T-14,CRUD API recettes,"Créer, lire, modifier, supprimer des recettes côté serveur, avec leurs ingrédients.",Dev,S-03,2,Younes Ben Dhiab,1,,Terminé
+T-15,Formulaire de recette,Interface de saisie d'une recette avec ajout dynamique de lignes d'ingrédients.,Dev,S-03,2,Adam Youssef--Muzzi,1.5,,Terminé
+T-16,Tests des API ingrédients et recettes,Écrire des tests automatisés (cas nominaux et erreurs) et noter les résultats pour le rapport.,Test,"S-02, S-03",3,Youssef Essid,1,,Terminé
+T-17,"Revue de sprint, compte rendu PO et rétrospective","Démo au PO, compte rendu de la réunion, bilan du sprint (points, heures, difficultés, actions).",Process,,3,Younes Ben Dhiab,0.5,,En revue
+T-18,"Stabilisation, correction de bugs, rapport de tests","Corriger les défauts restants, relancer l'ensemble des tests, consolider les résultats pour le rapport.",Test,,3,Youssef Essid,3,,Terminé
+T-19,Démo finale (scénario et répétition),Écrire le scénario de démonstration de bout en bout et le répéter avec l'équipe.,Process,,3,Younes Ben Dhiab,2,,En revue
+T-20,"Présentation finale (rétrospective, leçons, perspectives)","Préparer les slides : déroulement du projet, difficultés, leçons, pistes d'évolution.",Doc,,3,Younes Ben Dhiab,3,,En revue
+T-21,Rapport final et rétrospective,"Consolider le rapport : backlog, UML, Gantt, tests, comptes rendus, rétrospective globale.",Doc,,3,"Aziz Mdallel, Adam Youssef--Muzzi",4,,En revue
+T-22,Squelette du projet,"Mettre en place la structure de l'application, les dépendances, la base de données et pytest, selon la stack actée dans l'ADR 0001. Estimation à confirmer.",Setup,,1,Younes Ben Dhiab,1,,Terminé
+T-23,"Calculs de recette (coût, nutrition, allergènes)","Travail en avance sur S-04, sans dépendance aux autres tâches.",Dev,S-04,2,Youssef Essid,,,Terminé
+T-24,Export PDF de la recette,"Travail en avance sur S-17, sans dépendance aux autres tâches.",Dev,S-17,2,Aziz Mdallel,,,Terminé
+T-25,Rôles et accès selon le rôle,Limiter les actions selon le rôle de l'utilisateur.,Dev,S-05,2,Younes Ben Dhiab,,,Terminé
+T-26,Proposer une recette à la validation,Permettre au chef de soumettre une recette à l'intendant.,Dev,S-06,2,Younes Ben Dhiab,,,Terminé
+T-27,Valider ou refuser une recette selon le stock,Permettre à l'intendant de décider à partir du stock disponible.,Dev,S-08,2,Younes Ben Dhiab,,,Terminé
+T-28,Modèle Stock et saisie du stock,Enregistrer le stock simulé de chaque ingrédient.,Dev,S-07,2,Aziz Mdallel,,,Terminé
+T-29,Calcul des ingrédients manquants,Déterminer quels ingrédients d'une recette ne sont pas disponibles en stock.,Dev,S-08,2,Younes Ben Dhiab,,,Terminé
+T-30,Pages du stock,Interface pour consulter et saisir le stock des ingrédients.,Dev,S-07,2,Adam Youssef--Muzzi,,,Terminé
+T-31,Pages de validation des recettes,Interface pour que l'intendant consulte et décide des recettes proposées.,Dev,S-08,2,Adam Youssef--Muzzi,,,Terminé
+T-32,Modèle Menu et composition d'un menu,"Composer et enregistrer le menu d'un jour du cycle, uniquement à partir de recettes validées.",Dev,"S-09, S-10, S-11",3,Younes Ben Dhiab,,,Terminé
+T-33,Consultation du menu du jour,"Permettre à tout le monde de consulter le menu du jour, sans compte.",Dev,S-12,3,Younes Ben Dhiab,,,Terminé
+T-34,"Calculs d'un menu (coût, allergènes, nutrition)","Calculer le coût, les allergènes et la nutrition approximative d'un menu.",Dev,"S-13, S-15, S-19",3,Younes Ben Dhiab,,,Terminé
+T-35,"Afficher coût, allergènes et nutrition d'un menu",Afficher sur les pages des menus les calculs de T-34.,Dev,"S-13, S-15, S-19",3,Younes Ben Dhiab,,,Terminé
+T-36,Export PDF d'un menu,"Imprimer un menu en PDF avec ses allergènes, pour l'afficher aux usagers.",Dev,S-16,3,Aziz Mdallel,,,Terminé
+T-37,Notification d'ingrédient manquant pour un menu,Prévenir les intendants quand le stock ne couvre pas un menu.,Dev,S-14,3,Aziz Mdallel,,,Terminé
+T-38,Consultation des notifications,Permettre à chacun de consulter ses notifications.,Dev,S-20,3,Aziz Mdallel,,,Terminé
+T-39,Pages des menus,Mettre en forme les pages des menus et du menu du jour.,Dev,"S-09, S-12",3,Adam Youssef--Muzzi,,,Terminé
+T-40,Diagrammes UML : menus et notifications,Mettre à jour la modélisation pour les menus et les notifications.,Doc,"S-09, S-14",3,Adam Youssef--Muzzi,,,Terminé

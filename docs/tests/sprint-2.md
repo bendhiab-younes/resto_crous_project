@@ -186,9 +186,9 @@ Comportements observés lors de T-16, sans échec de test : aucun critère écri
 
 | # | Cas de test | Description | Gravité | Décision | Statut |
 | --- | --- | --- | --- | --- | --- |
-| B-01 | hors suite | Une recette `VALIDEE` peut être modifiée et reste `VALIDEE`, sans nouvelle validation | *à renseigner* | *à renseigner avec le PO* | ouverte |
-| B-02 | hors suite | S-03 parle du chef, mais tout compte connecté, par exemple un intendant, peut créer, modifier et supprimer des recettes et des ingrédients | *à renseigner* | *à renseigner avec le PO* | ouverte |
-| B-03 | hors suite | Le même ingrédient peut figurer sur plusieurs lignes d'une recette | *à renseigner* | *à renseigner avec le PO* | ouverte |
+| B-01 | hors suite | Une recette `VALIDEE` peut être modifiée et reste `VALIDEE`, sans nouvelle validation | majeure | acceptée en l'état : comportement conservé, question au PO non tranchée (CR du 09/11 et du 10/12) | ouverte, en perspective |
+| B-02 | hors suite | S-03 parle du chef, mais tout compte connecté, par exemple un intendant, peut créer, modifier et supprimer des recettes et des ingrédients | majeure | acceptée en l'état : comportement conservé, question au PO non tranchée (CR du 09/11 et du 10/12) | ouverte, en perspective |
+| B-03 | hors suite | Le même ingrédient peut figurer sur plusieurs lignes d'une recette | mineure | acceptée : le coût et le contrôle du stock additionnent les quantités, les calculs restent justes | ouverte, en perspective |
 | B-04 | TC-S04-22 | La fiche d'une recette sans aucune ligne répond 500. Ce cas n'a été obtenu qu'en créant la recette directement en base, le formulaire exigeant un ingrédient | mineure | corrigée au sprint 3, le 10/12/2026 | corrigée |
 
 *Gravité* — **bloquante** : empêche d'utiliser la fonctionnalité · **majeure** : résultat faux ou
@@ -198,13 +198,13 @@ contournement nécessaire · **mineure** : gêne sans conséquence fonctionnelle
 
 | Étape du scénario | Attendu | Observé | OK |
 | --- | --- | --- | --- |
-| *à renseigner pendant la démo* | | | ☐ |
+| Présentation rapide du 09/11 : S-01 à S-08 montrées au PO, sans scénario pas à pas | Stories acceptées | Validées (`docs/reunions/CR-S2-revue.md`) | ☑ |
 
 ## 5. Ce qui n'est pas testé (dette de test assumée)
 
 | Zone non couverte | Pourquoi | Quand on la couvre |
 | --- | --- | --- |
-| Modification et suppression d'un ingrédient sans session | Critère de S-01, hors du périmètre S-02 à S-06 | *à renseigner* |
+| Modification et suppression d'un ingrédient sans session | Critère de S-01, hors du périmètre S-02 à S-06 | Couvert par les tests de S-01 (toutes les pages exigent une session) |
 | Rôle « administrateur » de S-05 | Absent des rôles du projet, à confirmer avec le PO (T-25) | Après la réponse du PO |
 | Rendu visuel des pages | Les tests vérifient le contenu HTML, pas l'affichage | Démo au PO |
 
