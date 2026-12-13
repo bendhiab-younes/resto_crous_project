@@ -3,6 +3,12 @@
 {% block titre %}Validations{% endblock %}
 
 {% block contenu %}
+{% set libelles_types = {
+  "PROTEINE": "Protéine",
+  "FECULENT": "Féculent",
+  "LEGUME": "Légume",
+  "VEGETARIEN": "Végétarien",
+} %}
 <h1>Recettes à valider</h1>
 {% if recettes %}
 <table class="tableau-validations">
@@ -18,7 +24,7 @@
     {% for recette in recettes %}
     <tr>
       <td><a href="/validations/{{ recette.id }}">{{ recette.titre }}</a></td>
-      <td>{{ recette.type.value }}</td>
+      <td>{{ libelles_types[recette.type.value] }}</td>
       <td>{{ recette.auteur.identifiant }}</td>
       <td><a href="/validations/{{ recette.id }}">Examiner</a></td>
     </tr>

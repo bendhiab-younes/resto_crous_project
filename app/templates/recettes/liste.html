@@ -3,6 +3,18 @@
 {% block titre %}Recettes{% endblock %}
 
 {% block contenu %}
+{% set libelles_types = {
+  "PROTEINE": "Protéine",
+  "FECULENT": "Féculent",
+  "LEGUME": "Légume",
+  "VEGETARIEN": "Végétarien",
+} %}
+{% set libelles_statuts = {
+  "BROUILLON": "Brouillon",
+  "A_VALIDER": "À valider",
+  "VALIDEE": "Validée",
+  "REFUSEE": "Refusée",
+} %}
 <h1>Recettes</h1>
 <p><a class="bouton" href="/recettes/nouveau">Nouvelle recette</a></p>
 <table>
@@ -10,9 +22,9 @@
   {% for recette in recettes %}
   <tr>
     <td><a href="/recettes/{{ recette.id }}/fiche">{{ recette.titre }}</a></td>
-    <td>{{ recette.type.value }}</td>
+    <td>{{ libelles_types[recette.type.value] }}</td>
     <td>{{ "Oui" if recette.vegetarien else "Non" }}</td>
-    <td>{{ recette.statut.value }}</td>
+    <td>{{ libelles_statuts[recette.statut.value] }}</td>
     <td><a href="/recettes/{{ recette.id }}">Modifier</a></td>
     <td><form method="post" action="/recettes/{{ recette.id }}/supprimer"><button>Supprimer</button></form></td>
   </tr>
