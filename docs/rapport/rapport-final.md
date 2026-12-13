@@ -368,7 +368,7 @@ Consolidation en fin de projet :
 
 | Indicateur | Valeur |
 | --- | --- |
-| Nombre total de tests | 237 sur toute la suite, sur `main` au commit `ae4de3a` |
+| Nombre total de tests | 237 sur toute la suite, sur `main` au commit `ae4de3a` ; 238 après la PR #102 (TC-S03-20, libellés des listes) |
 | Tests réussis | 237 |
 | Tests échoués | 0 |
 | Bugs corrigés | 3 : B-01 et B-02 du rapport du sprint 1, B-04 du rapport du sprint 2 (chaque rapport numérote ses anomalies à partir de B-01) ; B-01 à B-03 du rapport du sprint 2 acceptés en l'état |

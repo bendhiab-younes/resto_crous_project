@@ -40,7 +40,7 @@ n'est pas ici (ou exporté ici depuis le board GitHub Projects) n'existe pas pou
 
 | Rendu attendu | Où il se trouve | État |
 | --- | --- | --- |
-| Code + git + documentation | dépôt, `CONTRIBUTING.md`, `docs/` | fait : S-01 à S-20 sur `main`, 237 tests |
+| Code + git + documentation | dépôt, `CONTRIBUTING.md`, `docs/` | fait : S-01 à S-20 sur `main`, 238 tests |
 | Rapport | `docs/rapport/rapport-final.md` | fait |
 | Modélisation UML ou Gantt | `docs/uml/`, `docs/planning-gantt.md` | fait, à jour des menus et notifications (T-40) |
 | Rapports de tests | `docs/tests/` | fait : sprints 1, 2 et 3 |
