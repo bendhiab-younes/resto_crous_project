@@ -249,3 +249,12 @@ def test_TC_S03_19_chaque_type_de_plat_accepte(client_connecte, db, farine, type
 
     assert reponse.status_code == 303
     assert db.scalar(select(Recette)).type is type_plat
+
+
+def test_TC_S03_20_liste_affiche_type_et_statut_en_clair(client_connecte, db, utilisateur, farine):
+    ajouter_recette(db, utilisateur, farine)
+
+    page = client_connecte.get("/recettes").text
+
+    assert "Végétarien" in page and "Brouillon" in page
+    assert "VEGETARIEN" not in page and "BROUILLON" not in page
