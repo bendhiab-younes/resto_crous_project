@@ -301,6 +301,7 @@ valorisé au SMIC horaire brut de 2026, **12,02 € de l'heure (hypothèse)**.
 | Suivi et code : GitHub (dépôt, Issues, Projects, rulesets) | offre gratuite | 0 € |
 | Notion | abandonné le 06/11, devenu payant | 0 € |
 | Assistants de code : GitHub Copilot (GitHub Student Developer Pack) et OpenCode | offre étudiante, outil open source | 0 € |
+| Assistant de code : Claude (Claude Code) | outil d'IA utilisé par l'équipe, coût non chiffré | non chiffré |
 | Stack : Python, FastAPI, SQLAlchemy, SQLite, Jinja2, pytest, reportlab | logiciels libres | 0 € |
 | Hébergement | application exécutée en local | 0 € |
 | **Total** | 72 h en séance et 8 h hors séance, soit 80 h | **961,60 €** |
@@ -316,6 +317,14 @@ avec un minimum d'une demi-heure par jour et par personne). Les horaires d'envoi
 réelle du travail : la réflexion, les essais en local et la préparation de la démo sans envoi
 n'y figurent pas. Le coût réel est donc plus élevé que 961,60 €. Le choix d'outils gratuits est
 délibéré ; il a été mis à l'épreuve quand Notion est devenu payant.
+
+### Utilisation de l'IA
+
+Le PO a autorisé les outils d'IA pour coder (décision 11 de [`CR-S1-planning.md`](../reunions/CR-S1-planning.md)).
+L'équipe a utilisé GitHub Copilot, OpenCode et Claude (Claude Code) pour le code, les tests, la
+documentation et la présentation. Les règles de l'équipe : l'auteur d'une PR doit savoir expliquer son
+code, les résultats attendus des tests de calcul sont vérifiés à la main, et les décisions
+(périmètre, validations du PO, arbitrages) restent celles de l'équipe et du PO.
 
 ## 8. Réalisation technique
 
