@@ -146,7 +146,7 @@ Répétition à blanc du 13/12/2026 sur une base de démo neuve, parcours comple
 | 2. Créer un ingrédient au coût négatif, puis corriger | Saisie refusée, puis ingrédient créé | Refus 422 : « Le coût ne peut pas être négatif. » ; ingrédient créé après correction | ☑ |
 | 3. Fiche « Crêpes » | Coût, nutrition, allergènes calculés | 1,52 € ; Gluten, Lait, Œufs ; 160,8 kcal, 6,6 g de protéines, 23,9 g de glucides, 3,9 g de lipides (pour 100 g) | ☑ |
 | 4. Proposer la recette | Statut « à valider » | Statut « À valider » | ☑ |
-| 5. Validations, puis Crêpes avec 0 g d'œufs | Ingrédient manquant, validation impossible | « Le stock est insuffisant pour : Œufs » ; validation refusée (409) | ☑ |
+| 5. Validations, puis Crêpes avec 0 g d'œufs | Ingrédient manquant, validation impossible | « Le stock est insuffisant pour : Œufs » ; bouton « Valider » absent de la page ; un envoi direct est refusé (409) | ☑ |
 | 6. Stock des œufs à 2000 g, puis valider | Recette validée | Statut « Validée » | ☑ |
 | 7. PDF de la recette | Document PDF | PDF valide, 2 243 octets | ☑ |
 | 8. Composer le menu du jour (2 protéines, féculent, légume, végétarien) | Menu enregistré, recettes validées uniquement | Menu créé avec les 5 recettes | ☑ |
