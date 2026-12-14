@@ -4,7 +4,7 @@
   recettes validées, les usagers consultent le menu du jour, et tous les livrables du projet sont
   prêts pour la présentation du 14/12.
 - **Scrum Master du sprint** : Younes Ben Dhiab
-- **Capacité** : 4 × 3 h = **12 h**, plus les heures hors séance du 09/12 (non suivies)
+- **Capacité** : 4 × 3 h = **12 h**, plus les heures hors séance, notamment le 07/12 et le 09/12 d'après l'historique git (non suivies)
 - **Engagement** : 29 points
 
 C'est la dernière séance de travail : la séance du 14/12 est réservée à la présentation finale. Le
