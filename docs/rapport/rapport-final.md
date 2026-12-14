@@ -129,7 +129,7 @@ nombre de membres présents × (durée de la séance + heures hors séance).
 
 | Élément | Valeur |
 | --- | --- |
-| Capacité totale réellement disponible | 6 séances de 3 h à 4 personnes, soit 72 h en séance : 36 h au sprint 0 (3 séances), 12 h à chacun des sprints 1 à 3. Du travail a eu lieu hors séance, notamment le 08/11, le 07/12 et le 09/12 (historique git), sans suivi des heures |
+| Capacité totale réellement disponible | 6 séances de 3 h à 4 personnes, soit 72 h en séance : 36 h au sprint 0 (3 séances), 12 h à chacun des sprints 1 à 3. Du travail a eu lieu hors séance, notamment le 08/11, le 07/12 et le 09/12 (historique git), sans suivi des heures : au moins 8 h estimées au total, voir « Budget et coûts » |
 | Date réelle de fin | Développement terminé le 10/12/2026 comme prévu (dernier merge : PR #100), présentation le 14/12/2026 |
 | Vélocité par sprint | Sprint 1 : 10 points. Sprint 2 : 24 points, plus 5 hors engagement. Sprint 3 : 29 points |
 | Écart entre planning prévu et planning réel | Voir ci-dessous |
@@ -296,18 +296,26 @@ valorisé au SMIC horaire brut de 2026, **12,02 € de l'heure (hypothèse)**.
 | Poste | Base | Montant |
 | --- | --- | ---: |
 | Développement et gestion de projet en séance | 6 séances × 3 h × 4 personnes = 72 h | 865,44 € |
-| Présentation finale du 14/12 et sa préparation | non comptées | non chiffré |
-| Travail hors séance (08/11, 07/12, 09/12 d'après l'historique git) | non suivi | non chiffré |
+| Présentation finale du 14/12 (la séance elle-même) | non comptée | non chiffré |
+| Travail hors séance, estimation plancher (voir ci-dessous) | 8 h : Younes 4 h, Adam 2 h, Youssef 1 h, Aziz 1 h | 96,16 € |
 | Suivi et code : GitHub (dépôt, Issues, Projects, rulesets) | offre gratuite | 0 € |
 | Notion | abandonné le 06/11, devenu payant | 0 € |
 | Assistants de code : GitHub Copilot (GitHub Student Developer Pack) et OpenCode | offre étudiante, outil open source | 0 € |
 | Stack : Python, FastAPI, SQLAlchemy, SQLite, Jinja2, pytest, reportlab | logiciels libres | 0 € |
 | Hébergement | application exécutée en local | 0 € |
-| **Total** | 72 h en séance | **865,44 €** |
+| **Total** | 72 h en séance et 8 h hors séance, soit 80 h | **961,60 €** |
 
-Les 68 points livrés reviennent à environ 12,70 € par point (865,44 € pour 68 points).
-Le coût réel est plus élevé. Du travail a eu lieu hors séance, notamment le 08/11, le 07/12 et le 09/12 (historique git), sans suivi des heures. Ces heures n'y figurent pas. Le choix
-d'outils gratuits est délibéré ; il a été mis à l'épreuve quand Notion est devenu payant.
+Les 68 points livrés reviennent à environ 14,14 € par point (961,60 € pour 68 points), dont
+12,73 € pour les seules heures en séance.
+
+**Les 8 heures hors séance sont une estimation plancher, non mesurée.** Du travail a eu lieu hors
+séance, notamment le 08/11, le 07/12 et le 09/12, puis pour les derniers documents du 12/12 au
+14/12. Les heures n'ont jamais été saisies : le chiffre vient de l'historique du dépôt (commits,
+pull requests, issues et commentaires datés, regroupés en plages d'activité, arrondies à la demi-heure
+avec un minimum d'une demi-heure par jour et par personne). Les horaires d'envoi ne donnent pas la durée
+réelle du travail : la réflexion, les essais en local et la préparation de la démo sans envoi
+n'y figurent pas. Le coût réel est donc plus élevé que 961,60 €. Le choix d'outils gratuits est
+délibéré ; il a été mis à l'épreuve quand Notion est devenu payant.
 
 ## 8. Réalisation technique
 
