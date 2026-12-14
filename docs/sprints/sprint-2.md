@@ -3,7 +3,7 @@
 - **Objectif du sprint** : un chef crée une recette et la propose, l'intendant la valide ou la refuse
   selon le stock.
 - **Scrum Master du sprint** : Younes Ben Dhiab
-- **Capacité** : 4 × 3 h = **12 h**, plus les heures hors séance (non suivies)
+- **Capacité** : 4 × 3 h = **12 h**, plus les heures hors séance, notamment le 08/11 d'après l'historique git (non suivies)
 - **Engagement** : 24 points
 
 ## 1. Stories engagées

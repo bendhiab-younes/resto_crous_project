@@ -129,7 +129,7 @@ nombre de membres présents × (durée de la séance + heures hors séance).
 
 | Élément | Valeur |
 | --- | --- |
-| Capacité totale réellement disponible | 6 séances de 3 h à 4 personnes, soit 72 h en séance : 36 h au sprint 0 (3 séances), 12 h à chacun des sprints 1 à 3. Les heures hors séance n'ont pas été suivies |
+| Capacité totale réellement disponible | 6 séances de 3 h à 4 personnes, soit 72 h en séance : 36 h au sprint 0 (3 séances), 12 h à chacun des sprints 1 à 3. Du travail a eu lieu hors séance, notamment le 08/11, le 07/12 et le 09/12 (historique git), sans suivi des heures |
 | Date réelle de fin | Développement terminé le 10/12/2026 comme prévu (dernier merge : PR #100), présentation le 14/12/2026 |
 | Vélocité par sprint | Sprint 1 : 10 points. Sprint 2 : 24 points, plus 5 hors engagement. Sprint 3 : 29 points |
 | Écart entre planning prévu et planning réel | Voir ci-dessous |
@@ -219,7 +219,7 @@ validées, que les usagers consultent le menu du jour et que tous les livrables 
 ([`docs/sprints/sprint-3.md`](../sprints/sprint-3.md)).
 
 Engagement : 29 points sur 10 stories, pour une capacité de 12 h en séance plus les heures hors
-séance du 09/12 (non suivies) :
+séance des 07/12 et 09/12 (non suivies) :
 
 | Responsable | Stories | Points |
 | --- | --- | ---: |
@@ -297,7 +297,7 @@ valorisé au SMIC horaire brut de 2026, **12,02 € de l'heure (hypothèse)**.
 | --- | --- | ---: |
 | Développement et gestion de projet en séance | 6 séances × 3 h × 4 personnes = 72 h | 865,44 € |
 | Présentation finale du 14/12 et sa préparation | non comptées | non chiffré |
-| Travail hors séance | non suivi | non chiffré |
+| Travail hors séance (08/11, 07/12, 09/12 d'après l'historique git) | non suivi | non chiffré |
 | Suivi et code : GitHub (dépôt, Issues, Projects, rulesets) | offre gratuite | 0 € |
 | Notion | abandonné le 06/11, devenu payant | 0 € |
 | Assistants de code : GitHub Copilot (GitHub Student Developer Pack) et OpenCode | offre étudiante, outil open source | 0 € |
@@ -306,7 +306,7 @@ valorisé au SMIC horaire brut de 2026, **12,02 € de l'heure (hypothèse)**.
 | **Total** | 72 h en séance | **865,44 €** |
 
 Les 68 points livrés reviennent à environ 12,70 € par point (865,44 € pour 68 points).
-Le coût réel est plus élevé : les heures hors séance, non suivies, n'y figurent pas. Le choix
+Le coût réel est plus élevé. Du travail a eu lieu hors séance, notamment le 08/11, le 07/12 et le 09/12 (historique git), sans suivi des heures. Ces heures n'y figurent pas. Le choix
 d'outils gratuits est délibéré ; il a été mis à l'épreuve quand Notion est devenu payant.
 
 ## 8. Réalisation technique

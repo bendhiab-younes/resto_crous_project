@@ -3,7 +3,7 @@
 - **Objectif du sprint** : un utilisateur peut se connecter et saisir des ingrédients. C'est la base
   de tout le reste du produit.
 - **Scrum Master du sprint** : Younes Ben Dhiab
-- **Capacité** : 4 × 3 h = **12 h**, plus les heures hors séance avant le 09/11 (non suivies)
+- **Capacité** : 4 × 3 h = **12 h**, plus les heures hors séance avant le 09/11, notamment le 08/11 d'après l'historique git (non suivies)
 - **Engagement** : 10 points
 
 ## 1. Stories engagées
